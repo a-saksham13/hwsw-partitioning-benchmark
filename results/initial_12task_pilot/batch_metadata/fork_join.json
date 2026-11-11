@@ -1,0 +1,99 @@
+{
+  "completed_utc": "2026-10-28T22:52:44.365990+00:00",
+  "config": {
+    "algorithm_order_policy": "deterministically shuffled within each instance/budget/run block",
+    "algorithm_parameters": {
+      "binary_pso": {
+        "cognitive": 1.5,
+        "inertia": 0.7,
+        "social": 1.5,
+        "swarm_size": 30,
+        "velocity_limit": 4.0
+      },
+      "genetic_algorithm": {
+        "crossover_probability": 0.9,
+        "elitism": 1,
+        "mutation_probability": null,
+        "population_size": 40,
+        "tournament_size": 3
+      },
+      "greedy_improvement": {},
+      "random_search": {},
+      "simulated_annealing": {
+        "cooling_rate": 0.995,
+        "initial_temperature": 10.0,
+        "minimum_temperature": 1e-08
+      }
+    },
+    "algorithms": [
+      "random_search",
+      "simulated_annealing",
+      "genetic_algorithm",
+      "binary_pso",
+      "greedy_improvement"
+    ],
+    "base_seed": 20261029,
+    "budgets_objective_evaluations": [
+      120,
+      300
+    ],
+    "deterministic_algorithms_run_once": [
+      "greedy_improvement"
+    ],
+    "max_convergence_points": 11,
+    "n_runs_per_stochastic_algorithm": 30,
+    "n_selected_instances": 18,
+    "paired_seed_policy": "same derived seed across stochastic algorithms and budget levels for each instance/run index; stable SHA-256 derivation",
+    "primary_budget": "objective-evaluation cap; greedy may stop earlier at a local optimum",
+    "reference_file": "references/exact_optima_core_v1.json",
+    "reference_file_sha256": "4327119584435f680a310a4b97eb96b3c54d44303d3463d5d1fa44130efa2840",
+    "run_schema_version": 1,
+    "runtime_policy": "recorded wall-clock runtime; no wall-clock cutoff is enforced",
+    "selected_instance_ids": [
+      "fork_join__n012__comm-compute_dominant__area-tight__r00",
+      "fork_join__n012__comm-compute_dominant__area-moderate__r00",
+      "fork_join__n012__comm-compute_dominant__area-loose__r00",
+      "fork_join__n012__comm-balanced__area-tight__r00",
+      "fork_join__n012__comm-balanced__area-moderate__r00",
+      "fork_join__n012__comm-balanced__area-loose__r00",
+      "fork_join__n012__comm-communication_dominant__area-tight__r00",
+      "fork_join__n012__comm-communication_dominant__area-moderate__r00",
+      "fork_join__n012__comm-communication_dominant__area-loose__r00",
+      "fork_join__n012__comm-compute_dominant__area-tight__r01",
+      "fork_join__n012__comm-compute_dominant__area-moderate__r01",
+      "fork_join__n012__comm-compute_dominant__area-loose__r01",
+      "fork_join__n012__comm-balanced__area-tight__r01",
+      "fork_join__n012__comm-balanced__area-moderate__r01",
+      "fork_join__n012__comm-balanced__area-loose__r01",
+      "fork_join__n012__comm-communication_dominant__area-tight__r01",
+      "fork_join__n012__comm-communication_dominant__area-moderate__r01",
+      "fork_join__n012__comm-communication_dominant__area-loose__r01"
+    ],
+    "suite_id": "hwsw-partitioning-core-v1",
+    "suite_manifest_sha256": "50d6f7f4fc9490fefdbcd8440b935a6ec3fd19d138ce694814187c93af15031b",
+    "suite_root": "instances/core_v1",
+    "suite_version": 1
+  },
+  "environment": {
+    "git_commit": null,
+    "logical_cpu_count": 5,
+    "machine": "x86_64",
+    "package_version": "source-checkout",
+    "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+    "processor": null,
+    "python_implementation": "CPython",
+    "python_version": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "scipy_version": "1.17.0"
+  },
+  "n_failed_runs": 0,
+  "n_run_records": 4356,
+  "outputs": [
+    "run_results.jsonl",
+    "run_results.csv",
+    "convergence.jsonl",
+    "summary_by_instance.csv",
+    "summary_by_category.csv"
+  ],
+  "started_utc": "2026-10-28T22:52:34.908365+00:00",
+  "status": "completed"
+}

@@ -1,0 +1,257 @@
+{
+  "metadata": {
+    "cost_metrics": {
+      "mean_edge_communication_cost": 64.71078915143079,
+      "normalized_communication_ratio": 1.5,
+      "positive_sw_to_hw_savings": 582.397102362877,
+      "total_edge_communication_cost": 1747.1913070886312
+    },
+    "factors": {
+      "area_capacity_fraction": 0.75,
+      "area_profile": "loose",
+      "communication_profile": "communication_dominant",
+      "communication_ratio_target": 1.5,
+      "graph_family": "sparse_random"
+    },
+    "generation_notes": {
+      "communication_normalization": "0.5 * sum(edge costs) / sum(positive SW-to-HW task savings)",
+      "interpretation": "communication ratio is a scaling reference under a hypothetical 50 percent edge cut; it is not the realized cut cost of an optimizer",
+      "paired_instance_key": "sparse_random__n12__seed-4018937595",
+      "task_costs_and_topology_shared_across_profiles": true
+    },
+    "generator_version": "core-suite-generator-v1",
+    "graph_metrics": {
+      "average_undirected_degree": 4.5,
+      "critical_path_nodes": 6,
+      "dag_density": 0.4090909090909091,
+      "n_edges": 27,
+      "n_sinks": 4,
+      "n_sources": 3,
+      "n_tasks": 12
+    },
+    "model_version": "track-a-v0.1",
+    "resource_metrics": {
+      "hardware_area_limit": 119.83625063049429,
+      "total_hardware_area": 159.78166750732572
+    },
+    "seed": 4018937595,
+    "suite_id": "hwsw-partitioning-core-v1"
+  },
+  "model_version": "track-a-v0.1",
+  "problem": {
+    "edges": [
+      {
+        "comm_cost": 58.48243961473038,
+        "dst": "t0006",
+        "src": "t0000"
+      },
+      {
+        "comm_cost": 56.72414685553836,
+        "dst": "t0008",
+        "src": "t0000"
+      },
+      {
+        "comm_cost": 65.96246667122098,
+        "dst": "t0003",
+        "src": "t0001"
+      },
+      {
+        "comm_cost": 70.5251103188597,
+        "dst": "t0004",
+        "src": "t0001"
+      },
+      {
+        "comm_cost": 57.16862324754742,
+        "dst": "t0005",
+        "src": "t0001"
+      },
+      {
+        "comm_cost": 61.60491701013457,
+        "dst": "t0007",
+        "src": "t0001"
+      },
+      {
+        "comm_cost": 67.99826963488596,
+        "dst": "t0004",
+        "src": "t0002"
+      },
+      {
+        "comm_cost": 70.1059651505712,
+        "dst": "t0005",
+        "src": "t0002"
+      },
+      {
+        "comm_cost": 65.84523321889625,
+        "dst": "t0007",
+        "src": "t0002"
+      },
+      {
+        "comm_cost": 55.848165624146546,
+        "dst": "t0010",
+        "src": "t0002"
+      },
+      {
+        "comm_cost": 69.90023170083829,
+        "dst": "t0011",
+        "src": "t0002"
+      },
+      {
+        "comm_cost": 65.2920510824871,
+        "dst": "t0004",
+        "src": "t0003"
+      },
+      {
+        "comm_cost": 61.116660425822154,
+        "dst": "t0005",
+        "src": "t0003"
+      },
+      {
+        "comm_cost": 70.18949503463418,
+        "dst": "t0006",
+        "src": "t0003"
+      },
+      {
+        "comm_cost": 71.52780104152936,
+        "dst": "t0007",
+        "src": "t0003"
+      },
+      {
+        "comm_cost": 62.285877720258384,
+        "dst": "t0009",
+        "src": "t0003"
+      },
+      {
+        "comm_cost": 67.80209017191878,
+        "dst": "t0005",
+        "src": "t0004"
+      },
+      {
+        "comm_cost": 67.5314693523138,
+        "dst": "t0007",
+        "src": "t0004"
+      },
+      {
+        "comm_cost": 71.59598689517497,
+        "dst": "t0009",
+        "src": "t0004"
+      },
+      {
+        "comm_cost": 67.89453805514668,
+        "dst": "t0011",
+        "src": "t0004"
+      },
+      {
+        "comm_cost": 57.69485772369874,
+        "dst": "t0007",
+        "src": "t0005"
+      },
+      {
+        "comm_cost": 70.93111220586607,
+        "dst": "t0010",
+        "src": "t0005"
+      },
+      {
+        "comm_cost": 62.21634493920708,
+        "dst": "t0009",
+        "src": "t0006"
+      },
+      {
+        "comm_cost": 61.78805993793326,
+        "dst": "t0010",
+        "src": "t0006"
+      },
+      {
+        "comm_cost": 56.56639334737068,
+        "dst": "t0008",
+        "src": "t0007"
+      },
+      {
+        "comm_cost": 68.94324725946933,
+        "dst": "t0009",
+        "src": "t0007"
+      },
+      {
+        "comm_cost": 63.64975284843096,
+        "dst": "t0011",
+        "src": "t0007"
+      }
+    ],
+    "hw_area_limit": 119.83625063049429,
+    "name": "sparse_random__n012__comm-communication_dominant__area-loose__r00",
+    "tasks": [
+      {
+        "hw_area": 22.64421467294727,
+        "hw_time": 36.51591778561594,
+        "sw_time": 119.49814954058104,
+        "task_id": "t0000"
+      },
+      {
+        "hw_area": 8.93842954982822,
+        "hw_time": 43.5870627545726,
+        "sw_time": 83.51861811824759,
+        "task_id": "t0001"
+      },
+      {
+        "hw_area": 8.024553113626663,
+        "hw_time": 40.42646588169898,
+        "sw_time": 80.24166526994051,
+        "task_id": "t0002"
+      },
+      {
+        "hw_area": 16.359925464674347,
+        "hw_time": 34.227937294800064,
+        "sw_time": 111.46263507036025,
+        "task_id": "t0003"
+      },
+      {
+        "hw_area": 8.430222273293234,
+        "hw_time": 49.50298326335894,
+        "sw_time": 115.983565213666,
+        "task_id": "t0004"
+      },
+      {
+        "hw_area": 11.52099057119469,
+        "hw_time": 66.97428431837392,
+        "sw_time": 94.35520011250236,
+        "task_id": "t0005"
+      },
+      {
+        "hw_area": 17.8957297102819,
+        "hw_time": 42.926352123208154,
+        "sw_time": 114.81787527147645,
+        "task_id": "t0006"
+      },
+      {
+        "hw_area": 19.284362936557972,
+        "hw_time": 34.42877903957947,
+        "sw_time": 112.51062357330639,
+        "task_id": "t0007"
+      },
+      {
+        "hw_area": 14.013715063074844,
+        "hw_time": 168.45979272082351,
+        "sw_time": 108.9624723627438,
+        "task_id": "t0008"
+      },
+      {
+        "hw_area": 15.089811979072778,
+        "hw_time": 112.58434512231881,
+        "sw_time": 90.4410037234521,
+        "task_id": "t0009"
+      },
+      {
+        "hw_area": 9.307832670275705,
+        "hw_time": 30.511737899379195,
+        "sw_time": 87.32297774917657,
+        "task_id": "t0010"
+      },
+      {
+        "hw_area": 8.271879502498106,
+        "hw_time": 47.12337888960591,
+        "sw_time": 88.91069169381302,
+        "task_id": "t0011"
+      }
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,4 @@
+source,records,expected_records,record_count_matches,failed_records,infeasible_final_records,budget_overruns,duplicate_run_keys,unique_instances,algorithms
+M5,163350,163350,True,0,0,0,0,675,binary_pso;genetic_algorithm;greedy_improvement;random_search;simulated_annealing
+M6,82350,82350,True,0,0,0,0,675,fm_partitioning;iterated_hill_climbing;tabu_search
+M6.1,40500,40500,True,0,0,0,0,675,tabu_search_diversified

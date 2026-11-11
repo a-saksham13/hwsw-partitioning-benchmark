@@ -1,0 +1,59 @@
+{
+  "problem": {
+    "name": "synthetic_n12_p0.18_a0.45_c1.00_sp0.60-4.00_s7",
+    "tasks": 12,
+    "edges": 11,
+    "hardware_area_limit": 73.1339327120654,
+    "seed": 7
+  },
+  "solutions": [
+    {
+      "algorithm": "exact_enumeration",
+      "assignment": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "objective": 625.6794977790922,
+      "execution_cost": 592.4535722953924,
+      "communication_cost": 33.22592548369981,
+      "hardware_area": 64.49812954451569,
+      "feasible": true,
+      "runtime_seconds": 0.016461993999996594,
+      "objective_evaluations": 4096
+    },
+    {
+      "algorithm": "greedy_improvement",
+      "assignment": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "objective": 625.6794977790922,
+      "execution_cost": 592.4535722953924,
+      "communication_cost": 33.22592548369981,
+      "hardware_area": 64.49812954451569,
+      "feasible": true,
+      "runtime_seconds": 0.00029862100001309955,
+      "objective_evaluations": 51
+    }
+  ]
+}

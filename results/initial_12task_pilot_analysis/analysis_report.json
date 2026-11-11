@@ -1,0 +1,77 @@
+{
+  "analysis_version": "research-analysis-v1.2",
+  "run_results_path": "/mnt/data/hwsw-work/results/m4_pilot_12task_30runs/run_results.jsonl",
+  "n_raw_records": 21780,
+  "n_successful_records": 21780,
+  "n_failed_records": 0,
+  "algorithms": [
+    "random_search",
+    "simulated_annealing",
+    "genetic_algorithm",
+    "binary_pso",
+    "greedy_improvement"
+  ],
+  "budgets": [
+    120,
+    300
+  ],
+  "n_instance_algorithm_budget_groups": 900,
+  "n_complete_paired_instances_by_budget": {
+    "120": 90,
+    "300": 90
+  },
+  "n_independent_graph_clusters_by_group": {
+    "120|overall": 10,
+    "120|graph_family=chain": 2,
+    "120|graph_family=dense_random": 2,
+    "120|graph_family=fork_join": 2,
+    "120|graph_family=layered": 2,
+    "120|graph_family=sparse_random": 2,
+    "120|communication_profile=balanced": 10,
+    "120|communication_profile=communication_dominant": 10,
+    "120|communication_profile=compute_dominant": 10,
+    "120|area_profile=loose": 10,
+    "120|area_profile=moderate": 10,
+    "120|area_profile=tight": 10,
+    "300|overall": 10,
+    "300|graph_family=chain": 2,
+    "300|graph_family=dense_random": 2,
+    "300|graph_family=fork_join": 2,
+    "300|graph_family=layered": 2,
+    "300|graph_family=sparse_random": 2,
+    "300|communication_profile=balanced": 10,
+    "300|communication_profile=communication_dominant": 10,
+    "300|communication_profile=compute_dominant": 10,
+    "300|area_profile=loose": 10,
+    "300|area_profile=moderate": 10,
+    "300|area_profile=tight": 10
+  },
+  "n_friedman_tests": 14,
+  "n_pairwise_tests": 140,
+  "n_exact_reference_groups": 900,
+  "n_convergence_summary_rows": 100,
+  "suite_features_loaded": true,
+  "n_feature_correlations": 100,
+  "plots": [
+    "performance_profiles.png",
+    "average_ranks_by_graph_family.png",
+    "stability_by_budget.png",
+    "exact_optimality_gaps.png",
+    "average_ranks_by_communication_profile.png",
+    "average_ranks_by_area_profile.png",
+    "convergence_progress.png"
+  ],
+  "methodology": {
+    "instance_aggregation": "median objective across successful stochastic runs per instance/algorithm/budget",
+    "experimental_unit": "paired graph skeleton, keyed by family, task count and replicate; communication/area variants are collapsed within cluster",
+    "cluster_completeness": "all nine core-suite profile variants (or all three variants in communication/area strata) must be complete",
+    "minimum_inferential_clusters": 5,
+    "omnibus_test": "Friedman statistic on cluster-level mean relative objective ratios; primary p-value from 50,000 within-cluster algorithm-label permutations, with asymptotic chi-square p-value retained as a sensitivity reference",
+    "omnibus_permutation_seed": "deterministic SHA-256-derived seed from budget, group, algorithm order and sample size",
+    "posthoc_test": "two-sided paired Wilcoxon signed-rank on cluster-level relative ratios (SciPy auto method; exact for eligible small samples)",
+    "multiplicity": "Holm correction within each pairwise group; overall pairs are additionally corrected jointly across budgets; a conservative all-groups correction is also reported; omnibus tests are corrected across all strata within budget",
+    "effect_size": "Wilcoxon matched-pairs rank-biserial correlation; positive A-minus-B indicates A tends to be worse",
+    "performance_profile": "descriptive instance-level objective ratio to best compared algorithm; not an inferential sample",
+    "feature_correlations": "exploratory cluster-level Spearman associations; not causal"
+  }
+}

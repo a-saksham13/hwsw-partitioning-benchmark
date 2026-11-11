@@ -1,0 +1,6 @@
+instance_id,record_reference_objective,packaged_reference_objective,objective_matches,instance_hash_matches
+chain__n012__comm-balanced__area-moderate__r00,1019.7052819317469,1019.7052819317469,True,True
+dense_random__n012__comm-balanced__area-moderate__r00,954.8086543645572,954.8086543645572,True,True
+fork_join__n012__comm-balanced__area-moderate__r00,1152.3853920383663,1152.3853920383663,True,True
+layered__n012__comm-balanced__area-moderate__r00,1085.7309165762847,1085.7309165762847,True,True
+sparse_random__n012__comm-balanced__area-moderate__r00,1030.8087257527689,1030.8087257527689,True,True

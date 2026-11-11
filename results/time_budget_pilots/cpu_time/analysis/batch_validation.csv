@@ -1,0 +1,4 @@
+task_size,expected_records,actual_records,selected_instances,algorithms,budgets_seconds,failed_runs,infeasible_final_solutions,duplicate_run_keys,suite_manifest_sha256,selected_profiles,replicate_ids,process_cpu_time_quantized_to_1_64s,zero_cpu_time_records,n_cpu_time_distinct_values
+12,405,405,5,9,0.01;0.05;0.2,0,0,0,c18448382f4c171ef498003e74b7969d0831d5e1bb96c6bb580ce99701506d97,balanced/moderate,0,True,90,4
+40,405,405,5,9,0.01;0.05;0.2,0,0,0,c18448382f4c171ef498003e74b7969d0831d5e1bb96c6bb580ce99701506d97,balanced/moderate,0,True,34,7
+100,405,405,5,9,0.01;0.05;0.2,0,0,0,c18448382f4c171ef498003e74b7969d0831d5e1bb96c6bb580ce99701506d97,balanced/moderate,0,True,0,6

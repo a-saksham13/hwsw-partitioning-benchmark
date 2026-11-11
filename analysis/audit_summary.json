@@ -1,0 +1,44 @@
+{
+  "records_total": 286200,
+  "records_by_source": {
+    "M5": 163350,
+    "M6": 82350,
+    "M6.1": 40500
+  },
+  "records_by_size": {
+    "12": 95400,
+    "40": 95400,
+    "100": 95400
+  },
+  "all_batches_completed": true,
+  "all_metadata_failure_counts_zero": true,
+  "all_final_assignments_feasible": true,
+  "all_objectives_finite": true,
+  "no_evaluation_budget_overruns": true,
+  "no_duplicate_run_keys_within_source": true,
+  "all_instance_hashes_consistent_across_sources": true,
+  "suite_manifest_sha256_consistent": true,
+  "n_unique_instance_ids": 675,
+  "n_unique_graph_skeletons": 75,
+  "paired_stochastic_seed_groups": 40500,
+  "stochastic_seed_groups_with_mismatches": 0,
+  "m6_1_heldout_instances_per_size": 180,
+  "m6_1_heldout_skeletons_per_size": 20,
+  "m6_1_excluded_replicate_index": 0,
+  "m6_1_excluded_skeletons_per_size": 5,
+  "m6_1_excluded_instance_variants_per_size": 45,
+  "overall_heldout_skeleton_count_per_size": 20,
+  "n_permutations_omnibus": 50000,
+  "algorithm_order": [
+    "random_search",
+    "simulated_annealing",
+    "genetic_algorithm",
+    "binary_pso",
+    "greedy_improvement",
+    "tabu_search",
+    "fm_partitioning",
+    "iterated_hill_climbing",
+    "tabu_search_diversified"
+  ],
+  "note": "Primary M6.1 confirmatory summaries exclude replicate r00 (five calibration graph skeletons per task size and all nine paired profile variants)."
+}

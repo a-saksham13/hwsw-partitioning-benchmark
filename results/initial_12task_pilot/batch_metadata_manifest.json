@@ -1,0 +1,44 @@
+{
+  "batches": [
+    {
+      "graph_family": "chain",
+      "path": "batch_metadata/chain.json",
+      "sha256": "02aceb317a2540335cd3a0e68e6920137e57093bbb5a9ebdca98e5a146561680",
+      "n_run_records": 4356,
+      "n_failed_runs": 0,
+      "status": "completed"
+    },
+    {
+      "graph_family": "dense_random",
+      "path": "batch_metadata/dense_random.json",
+      "sha256": "7180ea0d44862a5c4d0fba9c0d5de39c737226dded6f393a2f77dae2efab75e4",
+      "n_run_records": 4356,
+      "n_failed_runs": 0,
+      "status": "completed"
+    },
+    {
+      "graph_family": "fork_join",
+      "path": "batch_metadata/fork_join.json",
+      "sha256": "c6ff96403038e8ec47e3acf26220d3bc5df2aeab6f524b85de46881a7867ceca",
+      "n_run_records": 4356,
+      "n_failed_runs": 0,
+      "status": "completed"
+    },
+    {
+      "graph_family": "layered",
+      "path": "batch_metadata/layered.json",
+      "sha256": "044f7d6a113ea935d86e1cf3af5635accfb85f5b97c9f67749ac84dfd98dcb89",
+      "n_run_records": 4356,
+      "n_failed_runs": 0,
+      "status": "completed"
+    },
+    {
+      "graph_family": "sparse_random",
+      "path": "batch_metadata/sparse_random.json",
+      "sha256": "173e4432ba0db483bddb95b1413f496e61c1e90053c0bc228d4792e973f8aca8",
+      "n_run_records": 4356,
+      "n_failed_runs": 0,
+      "status": "completed"
+    }
+  ]
+}

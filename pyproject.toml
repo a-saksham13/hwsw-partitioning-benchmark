@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hwsw-partitioning-benchmark"
+version = "0.8.1"
+description = "A reproducible benchmark and statistical analysis framework for hardware/software partitioning algorithms"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "HW/SW Partitioning Benchmark contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+ilp = ["scipy>=1.11"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+analysis = ["scipy>=1.11", "matplotlib>=3.8"]
+
+[project.scripts]
+hwswbench-demo = "hwswbench.cli:main"
+hwswbench-build-suite = "hwswbench.suite_cli:main"
+hwswbench-build-exact-references = "hwswbench.reference_cli:main"
+hwswbench-run-experiments = "hwswbench.experiment_cli:main"
+hwswbench-summarize-results = "hwswbench.analysis_cli:main"
+hwswbench-analyze = "hwswbench.research_analysis_cli:main"
+hwswbench-merge-results = "hwswbench.merge:main"
+hwswbench-analyze-time = "hwswbench.time_analysis:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

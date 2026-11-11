@@ -1,0 +1,151 @@
+{
+  "completed_utc": "2026-11-10T23:20:20.802598+00:00",
+  "config": {
+    "algorithm_order_policy": "deterministically shuffled within each instance/budget/run block",
+    "algorithm_parameters": {
+      "binary_pso": {
+        "cognitive": 1.5,
+        "inertia": 0.7,
+        "social": 1.5,
+        "swarm_size": 30,
+        "velocity_limit": 4.0
+      },
+      "fm_partitioning": {},
+      "genetic_algorithm": {
+        "crossover_probability": 0.9,
+        "elitism": 1,
+        "mutation_probability": null,
+        "population_size": 40,
+        "tournament_size": 3
+      },
+      "greedy_improvement": {},
+      "iterated_hill_climbing": {
+        "perturbation_size": null
+      },
+      "random_search": {},
+      "simulated_annealing": {
+        "cooling_rate": 0.995,
+        "initial_temperature": 10.0,
+        "minimum_temperature": 1e-08
+      },
+      "tabu_search": {
+        "tabu_tenure": 7,
+        "tenure_jitter": 2
+      },
+      "tabu_search_diversified": {
+        "move_tolerance_fraction": 0.0005,
+        "swap_candidates": 12,
+        "tabu_tenure": 7,
+        "tenure_jitter": 2
+      }
+    },
+    "algorithms": [
+      "random_search",
+      "simulated_annealing",
+      "genetic_algorithm",
+      "binary_pso",
+      "greedy_improvement",
+      "tabu_search",
+      "tabu_search_diversified",
+      "fm_partitioning",
+      "iterated_hill_climbing"
+    ],
+    "base_seed": 20261030,
+    "budget_mode": "wall_time",
+    "budgets_cpu_time_seconds": null,
+    "budgets_objective_evaluations": null,
+    "budgets_wall_time_seconds": [
+      0.05,
+      0.2,
+      0.8
+    ],
+    "deterministic_algorithms_run_once": [],
+    "deterministic_timing_repetitions": 5,
+    "exclude_instance_ids_file_sha256": null,
+    "excluded_instance_ids": [],
+    "max_convergence_points": 51,
+    "max_evaluations_safety_cap": 5000000,
+    "n_excluded_instances": 0,
+    "n_runs_per_deterministic_algorithm": 5,
+    "n_runs_per_stochastic_algorithm": 3,
+    "n_selected_instances": 5,
+    "paired_seed_policy": "same derived seed across stochastic algorithms and budget levels for each instance/run index; stable SHA-256 derivation",
+    "primary_budget": "elapsed wall-time deadline in seconds using perf_counter_ns, with a secondary objective-evaluation safety cap and cooperative evaluation-boundary checks",
+    "primary_time_clock": "time.perf_counter_ns",
+    "reference_file": null,
+    "reference_file_sha256": null,
+    "run_schema_version": 3,
+    "runtime_policy": "perf_counter wall time is the primary budget and includes waiting/preemption; record process CPU time as a secondary diagnostic; run serially on an otherwise idle machine",
+    "selected_instance_ids": [
+      "chain__n100__comm-balanced__area-moderate__r00",
+      "fork_join__n100__comm-balanced__area-moderate__r00",
+      "layered__n100__comm-balanced__area-moderate__r00",
+      "sparse_random__n100__comm-balanced__area-moderate__r00",
+      "dense_random__n100__comm-balanced__area-moderate__r00"
+    ],
+    "suite_id": "hwsw-partitioning-core-v1",
+    "suite_manifest_sha256": "c18448382f4c171ef498003e74b7969d0831d5e1bb96c6bb580ce99701506d97",
+    "suite_root": "instances\\expanded_v2_5rep",
+    "suite_version": 1
+  },
+  "environment": {
+    "clock_integer_apis": {
+      "cpu_time": "time.process_time_ns",
+      "wall_time": "time.perf_counter_ns"
+    },
+    "clock_metadata": {
+      "perf_counter": {
+        "adjustable": false,
+        "implementation": "QueryPerformanceCounter()",
+        "monotonic": true,
+        "resolution_seconds": 1e-07
+      },
+      "process_time": {
+        "adjustable": false,
+        "implementation": "GetProcessTimes()",
+        "monotonic": true,
+        "resolution_seconds": 1e-07
+      }
+    },
+    "empirical_clock_granularity": {
+      "perf_counter_ns": {
+        "median_positive_step_ns": 100,
+        "minimum_positive_step_ns": 100,
+        "positive_steps": 1859,
+        "samples": 2048
+      },
+      "process_time_ns": {
+        "median_positive_step_ns": null,
+        "minimum_positive_step_ns": null,
+        "positive_steps": 0,
+        "samples": 2048
+      }
+    },
+    "git_commit": null,
+    "logical_cpu_count": 12,
+    "machine": "AMD64",
+    "native_thread_environment": {
+      "MKL_NUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null,
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null
+    },
+    "package_version": "0.8.1",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python_implementation": "CPython",
+    "python_version": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+    "scipy_version": null
+  },
+  "n_failed_runs": 0,
+  "n_run_records": 465,
+  "outputs": [
+    "run_results.jsonl",
+    "run_results.csv",
+    "convergence.jsonl",
+    "summary_by_instance.csv",
+    "summary_by_category.csv"
+  ],
+  "started_utc": "2026-11-10T23:18:00.400252+00:00",
+  "status": "completed"
+}

@@ -1,0 +1,35 @@
+{
+  "simulated_annealing": {
+    "initial_temperature": 10.0,
+    "cooling_rate": 0.995,
+    "minimum_temperature": 1e-08
+  },
+  "genetic_algorithm": {
+    "population_size": 40,
+    "crossover_probability": 0.9,
+    "mutation_probability": null,
+    "tournament_size": 3,
+    "elitism": 1
+  },
+  "binary_pso": {
+    "swarm_size": 30,
+    "inertia": 0.7,
+    "cognitive": 1.5,
+    "social": 1.5,
+    "velocity_limit": 4.0
+  },
+  "tabu_search": {
+    "tabu_tenure": 7,
+    "tenure_jitter": 2
+  },
+  "tabu_search_diversified": {
+    "tabu_tenure": 7,
+    "tenure_jitter": 2,
+    "swap_candidates": 12,
+    "move_tolerance_fraction": 0.0005
+  },
+  "fm_partitioning": {},
+  "iterated_hill_climbing": {
+    "perturbation_size": null
+  }
+}

@@ -1,0 +1,4 @@
+n_tasks,instances,independent_skeletons,heldout_instances_after_r00_exclusion,heldout_skeletons_after_r00_exclusion,families
+12,225,25,180,20,chain;dense_random;fork_join;layered;sparse_random
+40,225,25,180,20,chain;dense_random;fork_join;layered;sparse_random
+100,225,25,180,20,chain;dense_random;fork_join;layered;sparse_random

@@ -1,0 +1,56 @@
+{
+  "analysis_version": "research-analysis-v1.1",
+  "run_results_path": "/mnt/data/hwsw-work/results/m3_smoke/run_results.jsonl",
+  "n_raw_records": 52,
+  "n_successful_records": 52,
+  "n_failed_records": 0,
+  "algorithms": [
+    "random_search",
+    "simulated_annealing",
+    "genetic_algorithm",
+    "binary_pso",
+    "greedy_improvement"
+  ],
+  "budgets": [
+    120,
+    300
+  ],
+  "n_instance_algorithm_budget_groups": 20,
+  "n_complete_paired_instances_by_budget": {
+    "120": 2,
+    "300": 2
+  },
+  "n_independent_graph_clusters_by_group": {
+    "120|overall": 0,
+    "120|graph_family=chain": 0,
+    "120|communication_profile=compute_dominant": 0,
+    "120|area_profile=tight": 0,
+    "120|n_tasks=12": 0,
+    "300|overall": 0,
+    "300|graph_family=chain": 0,
+    "300|communication_profile=compute_dominant": 0,
+    "300|area_profile=tight": 0,
+    "300|n_tasks=12": 0
+  },
+  "n_friedman_tests": 0,
+  "n_pairwise_tests": 0,
+  "n_exact_reference_groups": 20,
+  "suite_features_loaded": true,
+  "n_feature_correlations": 0,
+  "plots": [
+    "performance_profiles.png",
+    "stability_by_budget.png",
+    "exact_optimality_gaps.png"
+  ],
+  "methodology": {
+    "instance_aggregation": "median objective across successful stochastic runs per instance/algorithm/budget",
+    "experimental_unit": "paired graph skeleton, keyed by family, task count and replicate; communication/area variants are collapsed within cluster",
+    "cluster_completeness": "all nine core-suite profile variants (or all three variants in communication/area strata) must be complete",
+    "omnibus_test": "Friedman test on cluster-level mean relative objective ratio to best method per instance",
+    "posthoc_test": "two-sided paired Wilcoxon signed-rank on cluster-level relative ratios",
+    "multiplicity": "Holm step-down correction across all reported pairwise/category tests within each budget; separately across omnibus tests",
+    "effect_size": "Wilcoxon matched-pairs rank-biserial correlation; positive A-minus-B indicates A tends to be worse",
+    "performance_profile": "descriptive instance-level objective ratio to best compared algorithm; not an inferential sample",
+    "feature_correlations": "exploratory cluster-level Spearman associations; not causal"
+  }
+}

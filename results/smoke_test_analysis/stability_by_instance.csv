@@ -1,0 +1,17 @@
+instance_id,cluster_id,algorithm,budget,run_std,run_cv_percent,n_runs
+chain__n012__comm-compute_dominant__area-tight__r00,chain|n012|r00,binary_pso,120,0.0,0.0,3
+chain__n012__comm-compute_dominant__area-tight__r00,chain|n012|r00,binary_pso,300,0.0,0.0,3
+chain__n012__comm-compute_dominant__area-tight__r00,chain|n012|r00,genetic_algorithm,120,23.06809978448397,2.215644430507329,3
+chain__n012__comm-compute_dominant__area-tight__r00,chain|n012|r00,genetic_algorithm,300,0.0,0.0,3
+chain__n012__comm-compute_dominant__area-tight__r00,chain|n012|r00,random_search,120,22.22431221897109,2.026004123216562,3
+chain__n012__comm-compute_dominant__area-tight__r00,chain|n012|r00,random_search,300,38.75167218917232,3.588255081698908,3
+chain__n012__comm-compute_dominant__area-tight__r00,chain|n012|r00,simulated_annealing,120,43.74966000733249,4.040626378774233,3
+chain__n012__comm-compute_dominant__area-tight__r00,chain|n012|r00,simulated_annealing,300,43.74966000733249,4.040626378774233,3
+chain__n012__comm-compute_dominant__area-tight__r01,chain|n012|r01,binary_pso,120,30.96702234911824,3.0166393858126783,3
+chain__n012__comm-compute_dominant__area-tight__r01,chain|n012|r01,binary_pso,300,0.0,0.0,3
+chain__n012__comm-compute_dominant__area-tight__r01,chain|n012|r01,genetic_algorithm,120,29.86433172795081,2.88559387784855,3
+chain__n012__comm-compute_dominant__area-tight__r01,chain|n012|r01,genetic_algorithm,300,0.0,0.0,3
+chain__n012__comm-compute_dominant__area-tight__r01,chain|n012|r01,random_search,120,15.89888856232962,1.4357811840748205,3
+chain__n012__comm-compute_dominant__area-tight__r01,chain|n012|r01,random_search,300,11.306147265602725,1.041746454128088,3
+chain__n012__comm-compute_dominant__area-tight__r01,chain|n012|r01,simulated_annealing,120,47.47107811730809,4.437867538456462,3
+chain__n012__comm-compute_dominant__area-tight__r01,chain|n012|r01,simulated_annealing,300,47.47107811730809,4.437867538456462,3

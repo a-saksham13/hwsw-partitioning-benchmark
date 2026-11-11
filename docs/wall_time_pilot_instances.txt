@@ -1,0 +1,21 @@
+# Pilot instances: balanced communication, moderate area, replicate r00.
+# One graph skeleton from each family for each task size.
+# These skeletons are already covered by the M6.1 confirmatory exclusion set.
+# n=12
+chain__n012__comm-balanced__area-moderate__r00
+fork_join__n012__comm-balanced__area-moderate__r00
+layered__n012__comm-balanced__area-moderate__r00
+sparse_random__n012__comm-balanced__area-moderate__r00
+dense_random__n012__comm-balanced__area-moderate__r00
+# n=40
+chain__n040__comm-balanced__area-moderate__r00
+fork_join__n040__comm-balanced__area-moderate__r00
+layered__n040__comm-balanced__area-moderate__r00
+sparse_random__n040__comm-balanced__area-moderate__r00
+dense_random__n040__comm-balanced__area-moderate__r00
+# n=100
+chain__n100__comm-balanced__area-moderate__r00
+fork_join__n100__comm-balanced__area-moderate__r00
+layered__n100__comm-balanced__area-moderate__r00
+sparse_random__n100__comm-balanced__area-moderate__r00
+dense_random__n100__comm-balanced__area-moderate__r00
