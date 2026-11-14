@@ -1,7 +1,7 @@
-# Archive and release metadata
+# Repository metadata
 
-`archive_manifest.csv` lists each preserved raw run artifact with its repository path, byte size, record count, SHA-256 digest, and role in the study. The initial pilot and development smoke JSONL files are included as extracted run-level files; the three evaluation-budget sources and both timing pilots are retained as ZIP archives.
+- `archive_manifest.csv` lists the raw result archives and run-level raw data files included in the repository, with byte sizes, record counts and SHA-256 hashes.
+- `benchmark_asset_manifest.csv` lists the frozen benchmark manifests and exact-reference files with SHA-256 hashes and instance counts.
+- `repository_validation.md` records software, archive, script, documentation and release checks performed on this repository snapshot.
 
-The research run-record total of 310,590 includes the initial 12-task pilot, the main evaluation-budget comparison, the process-CPU-time pilot, and the elapsed wall-time pilot. The 52-record development smoke test is listed separately and is excluded from that total.
-
-Packaging checks for this repository snapshot are summarized in [`repository_validation.md`](repository_validation.md).
+The hashes identify the exact files included. The three Track A wall-time confirmatory archives are task-size shards of one larger source archive so each individual file remains below GitHub's 100 MB limit. The original combined source hash is recorded in the evidence register.

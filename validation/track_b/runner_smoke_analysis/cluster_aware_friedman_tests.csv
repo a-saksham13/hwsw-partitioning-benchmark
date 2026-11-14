@@ -1,0 +1,5 @@
+n_tasks,budget_evaluations,n_skeletons,n_algorithms,friedman_statistic,p_value,kendall_w,holm_adjusted_p_global
+12,10,5,4,0.0,1.0,0.0,1.0
+12,30,5,4,0.0,1.0,0.0,1.0
+20,10,5,4,0.0,1.0,0.0,1.0
+20,30,5,4,0.0,1.0,0.0,1.0

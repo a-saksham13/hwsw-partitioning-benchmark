@@ -1,0 +1,23 @@
+{
+  "algorithms": [
+    "list_scheduling",
+    "heft",
+    "genetic_algorithm",
+    "tabu_search"
+  ],
+  "budgets": [
+    30,
+    100
+  ],
+  "elapsed_seconds": 2.809651755999994,
+  "manifest_sha256": "cf59a09ab7f9e94f13adfa3cb878b328f84a64d763ed8028eed3ae24cec2718b",
+  "n_exact_references": 80,
+  "n_infeasible": 0,
+  "n_records": 480,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "reference_file_sha256": "57773703fc6d99b910ff1f2f39107374bfffa819a8c43d6d73c516cf153b221e",
+  "runs_per_stochastic_algorithm_budget": 1,
+  "suite_id": "hwsw-track-b-synthetic-v1",
+  "track": "B",
+  "validation": "m9-exact-six-task-validation-v1"
+}

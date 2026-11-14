@@ -1,0 +1,340 @@
+[
+  {
+    "batch": "n12",
+    "task_size": 12,
+    "expected_records": 118800,
+    "actual_records": 118800,
+    "selected_instances_in_results": 180,
+    "unique_graph_skeletons": 20,
+    "skeleton_design_ok": true,
+    "status_counts": {
+      "success": 118800
+    },
+    "stop_reasons": {
+      "wall_time_deadline": 113400,
+      "algorithm_terminated": 5400
+    },
+    "algorithm_kind_counts": {
+      "simulated_annealing:stochastic": 16200,
+      "random_search:stochastic": 16200,
+      "fm_partitioning:deterministic": 2700,
+      "binary_pso:stochastic": 16200,
+      "tabu_search:stochastic": 16200,
+      "iterated_hill_climbing:stochastic": 16200,
+      "greedy_improvement:deterministic": 2700,
+      "genetic_algorithm:stochastic": 16200,
+      "tabu_search_diversified:stochastic": 16200
+    },
+    "duplicate_or_other_errors": 0,
+    "error_examples": [],
+    "missing_combinations": 0,
+    "missing_examples": [],
+    "unexpected_combinations": 0,
+    "infeasible_final_solutions": 0,
+    "area_constraint_violations": 0,
+    "objective_sum_mismatches": 0,
+    "optimality_gap_mismatches": 0,
+    "exact_reference_records": 118800,
+    "stochastic_seed_mismatch_groups": 0,
+    "primary_clock_mismatches": 0,
+    "median_primary_overshoot_s": 0.0014936999999999867,
+    "p95_primary_overshoot_s": 0.00885899999999995,
+    "max_primary_overshoot_s": 8713.3771343,
+    "median_wall_time_s": 0.2014879,
+    "zero_cpu_clock_records": 5048,
+    "median_evaluations": 15832.0,
+    "metadata_checks": {
+      "completed": true,
+      "record_count_matches": true,
+      "metadata_failed_zero": true,
+      "mode_wall_time": true,
+      "clock_perf_counter_ns": true,
+      "budgets_match": true,
+      "algorithms_match": true,
+      "selected_180": true,
+      "excluded_45": true,
+      "runs_stochastic_30": true,
+      "runs_deterministic_5": true,
+      "suite_hash_match": true
+    },
+    "environment": {
+      "clock_integer_apis": {
+        "cpu_time": "time.process_time_ns",
+        "wall_time": "time.perf_counter_ns"
+      },
+      "clock_metadata": {
+        "perf_counter": {
+          "adjustable": false,
+          "implementation": "QueryPerformanceCounter()",
+          "monotonic": true,
+          "resolution_seconds": 1e-07
+        },
+        "process_time": {
+          "adjustable": false,
+          "implementation": "GetProcessTimes()",
+          "monotonic": true,
+          "resolution_seconds": 1e-07
+        }
+      },
+      "empirical_clock_granularity": {
+        "perf_counter_ns": {
+          "median_positive_step_ns": 100,
+          "minimum_positive_step_ns": 100,
+          "positive_steps": 1731,
+          "samples": 2048
+        },
+        "process_time_ns": {
+          "median_positive_step_ns": null,
+          "minimum_positive_step_ns": null,
+          "positive_steps": 0,
+          "samples": 2048
+        }
+      },
+      "git_commit": null,
+      "logical_cpu_count": 12,
+      "machine": "AMD64",
+      "native_thread_environment": {
+        "MKL_NUM_THREADS": null,
+        "NUMEXPR_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "package_version": "0.8.1",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "python_implementation": "CPython",
+      "python_version": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+      "scipy_version": null
+    },
+    "metadata_run_records": 118800,
+    "metadata_failed": 0,
+    "output_csv": "/mnt/data/m7_1_confirmatory_analysis/n12_per_run_compact.csv",
+    "csv_bytes": 44442709
+  },
+  {
+    "batch": "n40",
+    "task_size": 40,
+    "expected_records": 118800,
+    "actual_records": 118800,
+    "selected_instances_in_results": 180,
+    "unique_graph_skeletons": 20,
+    "skeleton_design_ok": true,
+    "status_counts": {
+      "success": 118800
+    },
+    "stop_reasons": {
+      "algorithm_terminated": 5206,
+      "wall_time_deadline": 113591,
+      "wall_time_deadline_overshoot": 3
+    },
+    "algorithm_kind_counts": {
+      "fm_partitioning:deterministic": 2700,
+      "tabu_search:stochastic": 16200,
+      "random_search:stochastic": 16200,
+      "binary_pso:stochastic": 16200,
+      "tabu_search_diversified:stochastic": 16200,
+      "simulated_annealing:stochastic": 16200,
+      "iterated_hill_climbing:stochastic": 16200,
+      "genetic_algorithm:stochastic": 16200,
+      "greedy_improvement:deterministic": 2700
+    },
+    "duplicate_or_other_errors": 0,
+    "error_examples": [],
+    "missing_combinations": 0,
+    "missing_examples": [],
+    "unexpected_combinations": 0,
+    "infeasible_final_solutions": 0,
+    "area_constraint_violations": 0,
+    "objective_sum_mismatches": 0,
+    "optimality_gap_mismatches": 0,
+    "exact_reference_records": 0,
+    "stochastic_seed_mismatch_groups": 0,
+    "primary_clock_mismatches": 0,
+    "median_primary_overshoot_s": 0.0007215499999999875,
+    "p95_primary_overshoot_s": 0.004062799999999922,
+    "max_primary_overshoot_s": 0.10011619999999999,
+    "median_wall_time_s": 0.2007134,
+    "zero_cpu_clock_records": 1484,
+    "median_evaluations": 6798.0,
+    "metadata_checks": {
+      "completed": true,
+      "record_count_matches": true,
+      "metadata_failed_zero": true,
+      "mode_wall_time": true,
+      "clock_perf_counter_ns": true,
+      "budgets_match": true,
+      "algorithms_match": true,
+      "selected_180": true,
+      "excluded_45": true,
+      "runs_stochastic_30": true,
+      "runs_deterministic_5": true,
+      "suite_hash_match": true
+    },
+    "environment": {
+      "clock_integer_apis": {
+        "cpu_time": "time.process_time_ns",
+        "wall_time": "time.perf_counter_ns"
+      },
+      "clock_metadata": {
+        "perf_counter": {
+          "adjustable": false,
+          "implementation": "QueryPerformanceCounter()",
+          "monotonic": true,
+          "resolution_seconds": 1e-07
+        },
+        "process_time": {
+          "adjustable": false,
+          "implementation": "GetProcessTimes()",
+          "monotonic": true,
+          "resolution_seconds": 1e-07
+        }
+      },
+      "empirical_clock_granularity": {
+        "perf_counter_ns": {
+          "median_positive_step_ns": 100,
+          "minimum_positive_step_ns": 100,
+          "positive_steps": 1737,
+          "samples": 2048
+        },
+        "process_time_ns": {
+          "median_positive_step_ns": null,
+          "minimum_positive_step_ns": null,
+          "positive_steps": 0,
+          "samples": 2048
+        }
+      },
+      "git_commit": null,
+      "logical_cpu_count": 12,
+      "machine": "AMD64",
+      "native_thread_environment": {
+        "MKL_NUM_THREADS": null,
+        "NUMEXPR_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "package_version": "0.8.1",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "python_implementation": "CPython",
+      "python_version": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+      "scipy_version": null
+    },
+    "metadata_run_records": 118800,
+    "metadata_failed": 0,
+    "output_csv": "/mnt/data/m7_1_confirmatory_analysis/n40_per_run_compact.csv",
+    "csv_bytes": 40880426
+  },
+  {
+    "batch": "n100",
+    "task_size": 100,
+    "expected_records": 118800,
+    "actual_records": 118800,
+    "selected_instances_in_results": 180,
+    "unique_graph_skeletons": 20,
+    "skeleton_design_ok": true,
+    "status_counts": {
+      "success": 118800
+    },
+    "stop_reasons": {
+      "wall_time_deadline": 116397,
+      "algorithm_terminated": 2401,
+      "wall_time_deadline_overshoot": 2
+    },
+    "algorithm_kind_counts": {
+      "binary_pso:stochastic": 16200,
+      "fm_partitioning:deterministic": 2700,
+      "tabu_search:stochastic": 16200,
+      "simulated_annealing:stochastic": 16200,
+      "random_search:stochastic": 16200,
+      "tabu_search_diversified:stochastic": 16200,
+      "genetic_algorithm:stochastic": 16200,
+      "iterated_hill_climbing:stochastic": 16200,
+      "greedy_improvement:deterministic": 2700
+    },
+    "duplicate_or_other_errors": 0,
+    "error_examples": [],
+    "missing_combinations": 0,
+    "missing_examples": [],
+    "unexpected_combinations": 0,
+    "infeasible_final_solutions": 0,
+    "area_constraint_violations": 0,
+    "objective_sum_mismatches": 0,
+    "optimality_gap_mismatches": 0,
+    "exact_reference_records": 0,
+    "stochastic_seed_mismatch_groups": 0,
+    "primary_clock_mismatches": 0,
+    "median_primary_overshoot_s": 0.0005502499999999882,
+    "p95_primary_overshoot_s": 0.002210500000000004,
+    "max_primary_overshoot_s": 0.3470316,
+    "median_wall_time_s": 0.200534,
+    "zero_cpu_clock_records": 626,
+    "median_evaluations": 2703.5,
+    "metadata_checks": {
+      "completed": true,
+      "record_count_matches": true,
+      "metadata_failed_zero": true,
+      "mode_wall_time": true,
+      "clock_perf_counter_ns": true,
+      "budgets_match": true,
+      "algorithms_match": true,
+      "selected_180": true,
+      "excluded_45": true,
+      "runs_stochastic_30": true,
+      "runs_deterministic_5": true,
+      "suite_hash_match": true
+    },
+    "environment": {
+      "clock_integer_apis": {
+        "cpu_time": "time.process_time_ns",
+        "wall_time": "time.perf_counter_ns"
+      },
+      "clock_metadata": {
+        "perf_counter": {
+          "adjustable": false,
+          "implementation": "QueryPerformanceCounter()",
+          "monotonic": true,
+          "resolution_seconds": 1e-07
+        },
+        "process_time": {
+          "adjustable": false,
+          "implementation": "GetProcessTimes()",
+          "monotonic": true,
+          "resolution_seconds": 1e-07
+        }
+      },
+      "empirical_clock_granularity": {
+        "perf_counter_ns": {
+          "median_positive_step_ns": 100,
+          "minimum_positive_step_ns": 100,
+          "positive_steps": 1854,
+          "samples": 2048
+        },
+        "process_time_ns": {
+          "median_positive_step_ns": null,
+          "minimum_positive_step_ns": null,
+          "positive_steps": 0,
+          "samples": 2048
+        }
+      },
+      "git_commit": null,
+      "logical_cpu_count": 12,
+      "machine": "AMD64",
+      "native_thread_environment": {
+        "MKL_NUM_THREADS": null,
+        "NUMEXPR_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "package_version": "0.8.1",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "python_implementation": "CPython",
+      "python_version": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+      "scipy_version": null
+    },
+    "metadata_run_records": 118800,
+    "metadata_failed": 0,
+    "output_csv": "/mnt/data/m7_1_confirmatory_analysis/n100_per_run_compact.csv",
+    "csv_bytes": 47526301
+  }
+]

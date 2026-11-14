@@ -1,12 +1,15 @@
 # Frozen benchmark instances
 
-Two versioned synthetic suites are included. The JSON instance files and SHA-256 manifests are the reproducibility source of truth; a seed alone is not sufficient to guarantee identical instances across future generator changes.
+The JSON files in this directory are fixed benchmark inputs. Each suite has a manifest containing instance identifiers, generation metadata and SHA-256 hashes. The committed JSON files are the reproduction source of truth; a seed alone is not enough to identify an instance across software versions.
 
-| Suite | Independent replicates | Instances | Role |
-|---|---:|---:|---|
-| [`core_v1/`](core_v1/README.md) | 2 per graph family/task-size cell | 270 | Earlier controlled suite used for development and pilot work. |
-| [`expanded_v2_5rep/`](expanded_v2_5rep/README.md) | 5 per graph family/task-size cell | 675 | Expanded suite used by the main nine-algorithm comparison and timing pilots. |
+| Suite | Instances | Task sizes | Independent graph skeletons | Exact references |
+|---|---:|---|---:|---:|
+| `core_v1/` (Track A) | 270 | 12, 40, 100 | 10 per size | 90 twelve-task instances |
+| `expanded_v2_5rep/` (Track A) | 675 | 12, 40, 100 | 25 per size | 225 twelve-task instances |
+| `track_b_v1/` (Track B) | 240 | 6, 12, 20 | 20 per size | 80 six-task instances |
 
-Both suites use five DAG families, task sizes 12/40/100, three communication profiles, and three hardware-area profiles. The expanded suite has 75 underlying graph skeletons. Each skeleton has nine paired communication/area variants; those variants must not be counted as independent graph draws.
+## Paired conditions and independent units
 
-The area-profile names indicate the available fraction of the total task hardware area. They do not guarantee that an optimum uses the entire capacity. The communication profiles are defined by the suite generator's normalized boundary-cost construction.
+Track A pairs nine communication/area profiles with each graph skeleton. Track B pairs four communication/FPGA-area profiles with each graph skeleton. Variants sharing a skeleton are related conditions; they must be grouped when estimating uncertainty or testing across graph instances. They are not additional independent graph samples.
+
+Each suite folder has its own README and `manifest.json`. Exact optimum assignments and schedules are stored separately under [`../references/`](../references/README.md).

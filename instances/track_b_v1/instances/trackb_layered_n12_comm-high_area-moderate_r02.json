@@ -1,0 +1,175 @@
+{
+  "metadata": {
+    "area_profile": "moderate",
+    "communication_profile": "high",
+    "communication_scale": 2.0,
+    "fpga_area_capacity": 17.0,
+    "generator_version": "track-b-synthetic-generator-v1.0",
+    "graph_depth": 4,
+    "graph_family": "layered",
+    "master_seed": 14328929777069188920,
+    "n_edges": 15,
+    "n_tasks": 12,
+    "suite_id": "hwsw-track-b-synthetic-v1",
+    "total_task_fpga_area": 27.0,
+    "track": "B"
+  },
+  "model_version": "track-b-v1.0",
+  "problem": {
+    "edges": [
+      {
+        "dst": "b0003",
+        "src": "b0000",
+        "transfer_time": 5.3307
+      },
+      {
+        "dst": "b0004",
+        "src": "b0001",
+        "transfer_time": 2.3867
+      },
+      {
+        "dst": "b0005",
+        "src": "b0001",
+        "transfer_time": 2.4561
+      },
+      {
+        "dst": "b0005",
+        "src": "b0002",
+        "transfer_time": 3.2487
+      },
+      {
+        "dst": "b0006",
+        "src": "b0003",
+        "transfer_time": 4.872
+      },
+      {
+        "dst": "b0008",
+        "src": "b0003",
+        "transfer_time": 2.8794
+      },
+      {
+        "dst": "b0007",
+        "src": "b0004",
+        "transfer_time": 2.0509
+      },
+      {
+        "dst": "b0007",
+        "src": "b0005",
+        "transfer_time": 5.1429
+      },
+      {
+        "dst": "b0008",
+        "src": "b0005",
+        "transfer_time": 6.446
+      },
+      {
+        "dst": "b0009",
+        "src": "b0006",
+        "transfer_time": 5.4037
+      },
+      {
+        "dst": "b0011",
+        "src": "b0006",
+        "transfer_time": 1.6304
+      },
+      {
+        "dst": "b0010",
+        "src": "b0007",
+        "transfer_time": 1.9028
+      },
+      {
+        "dst": "b0009",
+        "src": "b0008",
+        "transfer_time": 5.5563
+      },
+      {
+        "dst": "b0010",
+        "src": "b0008",
+        "transfer_time": 4.9264
+      },
+      {
+        "dst": "b0011",
+        "src": "b0008",
+        "transfer_time": 2.1
+      }
+    ],
+    "fpga_area_capacity": 17.0,
+    "name": "trackb_layered_n12_comm-high_area-moderate_r02",
+    "tasks": [
+      {
+        "cpu_time": 14.0,
+        "fpga_area": 3.0,
+        "fpga_time": 10.4903,
+        "task_id": "b0000"
+      },
+      {
+        "cpu_time": 46.0,
+        "fpga_area": 2.0,
+        "fpga_time": 25.8653,
+        "task_id": "b0001"
+      },
+      {
+        "cpu_time": 12.0,
+        "fpga_area": 4.0,
+        "fpga_time": 3.7617,
+        "task_id": "b0002"
+      },
+      {
+        "cpu_time": 18.0,
+        "fpga_area": 2.0,
+        "fpga_time": 7.543,
+        "task_id": "b0003"
+      },
+      {
+        "cpu_time": 13.0,
+        "fpga_area": 4.0,
+        "fpga_time": 7.1333,
+        "task_id": "b0004"
+      },
+      {
+        "cpu_time": 25.0,
+        "fpga_area": 2.0,
+        "fpga_time": 7.9797,
+        "task_id": "b0005"
+      },
+      {
+        "cpu_time": 23.0,
+        "fpga_area": 2.0,
+        "fpga_time": 16.8319,
+        "task_id": "b0006"
+      },
+      {
+        "cpu_time": 36.0,
+        "fpga_area": 1.0,
+        "fpga_time": 17.1236,
+        "task_id": "b0007"
+      },
+      {
+        "cpu_time": 41.0,
+        "fpga_area": 3.0,
+        "fpga_time": 16.7171,
+        "task_id": "b0008"
+      },
+      {
+        "cpu_time": 21.0,
+        "fpga_area": 1.0,
+        "fpga_time": 8.8162,
+        "task_id": "b0009"
+      },
+      {
+        "cpu_time": 27.0,
+        "fpga_area": 1.0,
+        "fpga_time": 13.1892,
+        "task_id": "b0010"
+      },
+      {
+        "cpu_time": 20.0,
+        "fpga_area": 2.0,
+        "fpga_time": 10.6174,
+        "task_id": "b0011"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "track": "B"
+}

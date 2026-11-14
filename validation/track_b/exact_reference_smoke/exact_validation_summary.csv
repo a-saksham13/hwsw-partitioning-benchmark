@@ -1,0 +1,7 @@
+algorithm,budget_evaluations,n_runs,n_exact_instances,mean_optimality_gap_pct,median_optimality_gap_pct,mean_instance_median_gap_pct,exact_solution_hit_rate_pct,all_feasible
+list_scheduling,,80,80,1.1610783632397819,0.0,1.1610783632397819,90.0,True
+heft,,80,80,0.165319326212833,0.0,0.165319326212833,95.0,True
+genetic_algorithm,30,80,80,0.07961594770548455,0.0,0.07961594770548455,96.25,True
+genetic_algorithm,100,80,80,0.07961594770548455,0.0,0.07961594770548455,96.25,True
+tabu_search,30,80,80,2.1959719419572004e-16,0.0,2.1959719419572004e-16,100.0,True
+tabu_search,100,80,80,2.1959719419572004e-16,0.0,2.1959719419572004e-16,100.0,True

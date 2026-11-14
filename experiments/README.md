@@ -1,63 +1,63 @@
 # Running experiments
 
-This directory contains an example parameter override file and describes the supported ways to run the benchmark. The primary research archives are already included under `../results/`; a new run is not required to inspect or reproduce the published analysis.
+The repository contains frozen inputs and archived results for both tracks. The commands below describe how to run new experiments using the same interfaces. Full research runs are compute-intensive; small subsets are useful for checking an installation and output format.
 
-## Install
-
-```bash
-python -m pip install -e ".[dev]"
-```
-
-For analysis and optional MILP support:
+## Installation and tests
 
 ```bash
+python -m venv .venv
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
 python -m pip install -e ".[dev,analysis,ilp]"
+python -m pytest -q
 ```
 
-## Objective-evaluation budget
+## Track A: evaluation-count experiments
 
-The main comparison limits the number of calls to the shared objective evaluator. The budgets used in the expanded-suite study are:
+The evaluation-count mode is the original Track A protocol. Run a task size separately because the budgets differ by size. For the expanded suite, the original five-algorithm budget settings are 120/300 evaluations at 12 tasks, 400/1,000 at 40 tasks, and 1,000/2,500 at 100 tasks. The later algorithms use the same instance IDs and compatible budget settings documented in the Track A algorithm and benchmark design files.
 
-| Tasks | Budgets | Stochastic repetitions |
-|---:|---:|---:|
-| 12 | 120, 300 evaluations | 30 |
-| 40 | 400, 1,000 evaluations | 30 |
-| 100 | 1,000, 2,500 evaluations | 30 |
-
-The deterministic methods in the primary comparison are run once per instance and budget. The post-run canonical feasibility/objective verification is recorded separately and is not charged to the optimizer's evaluation budget. Wall-clock runtime is measured but is not enforced as a cutoff in this protocol.
-
-For a small test on one graph family and a 12-task instance:
+Example for a small subset:
 
 ```bash
 hwswbench-run-experiments \
   --suite-root instances/expanded_v2_5rep \
-  --output-dir /tmp/hwsw-smoke \
+  --output-dir /tmp/track_a_smoke \
   --algorithms random_search simulated_annealing genetic_algorithm binary_pso greedy_improvement \
   --budgets 120 300 --runs 3 --base-seed 20261030 \
   --graph-families chain --task-sizes 12 \
-  --communication-profiles balanced --area-profiles moderate \
+  --communication-profiles compute_dominant --area-profiles tight \
   --reference-file references/exact_optima_expanded_v2_5rep.json
 ```
 
-## Time-budget modes
+The complete archive groups for the final evaluation-budget comparison are in `results/track_a/evaluation_budget/raw_archives/`. The derived held-out tables are in the corresponding `analysis/` directory.
 
-The code also supports two separate timing modes:
+## Track A: elapsed wall-time experiments
 
-- `cpu_time`: enforced using process CPU time. On the recorded Windows host, short intervals were quantized in 15.625 ms increments; see [`../docs/process-cpu-time-budgeting.md`](../docs/process-cpu-time-budgeting.md).
-- `wall_time`: enforced using elapsed time from `time.perf_counter_ns()`. The wall-time calibration pilot and proposed held-out exclusions are documented in [`../docs/wall-time-budgeting-and-calibration.md`](../docs/wall-time-budgeting-and-calibration.md).
+The final Track A time-limited study uses `--budget-mode wall_time`, `--time-budgets-seconds 0.05 0.20 0.80`, 30 stochastic repetitions, and five deterministic timing repetitions. The confirmed held-out design excludes the calibration instances before execution. The task-size-specific exclusion lists are in `docs/track-a-wall-time-confirmatory-exclusions-n12.txt`, `...-n40.txt`, and `...-n100.txt`.
 
-Both are cooperative deadlines checked at evaluator boundaries. They are not hard operating-system interrupts, so deadline overshoot is measured and retained. CPU time measures processor time used by the process; wall time includes time while the process is waiting or descheduled. Keep archives from the two modes separate.
+The full archived confirmatory results are preserved as three task-size ZIP files under `results/track_a/wall_time/confirmatory/raw_archives/`. Their extracted JSONL records are intentionally not duplicated outside those archives.
 
-The included timing data are pilot calibration studies only. The full confirmatory time-budget experiment has not been run. The proposed wall-time budgets are 0.05, 0.20, and 0.80 seconds; using them for a new study should be described as a new experiment rather than as a reproduction of completed results.
+The wall-time runner uses a cooperative deadline checked during algorithm/evaluator work, not an operating-system hard interrupt. The reported overshoot is therefore part of the timing record. `perf_counter_ns()` is the primary clock; process CPU time is a secondary diagnostic.
 
-## Results and analysis
+## Track B: scheduling-aware experiments
 
-Each run directory contains an `experiment_metadata.json` file and `run_results.jsonl`, with run-level configuration, seeds, environment, assignments, feasibility, objective decomposition, evaluation counts, timing, and stop reason. Time-budget output may also include convergence checkpoints and per-run time/evaluation diagnostics.
-
-The main evaluation-budget analysis is regenerated with the standalone scripts in [`../scripts/README.md`](../scripts/README.md). Timing JSONL files are analysed with:
+Run the four Track B methods with the same makespan evaluator and schedule decoder:
 
 ```bash
-hwswbench-analyze-time path/to/run_results.jsonl --output-dir path/to/analysis
+hwswbench-run-track-b \
+  --suite-root instances/track_b_v1 \
+  --output-dir /tmp/track_b_results \
+  --algorithms list_scheduling heft genetic_algorithm tabu_search \
+  --budgets 100 500 2000 --runs 30 --base-seed 20261113 \
+  --reference-file references/track_b_exact_v1.json
+
+hwswbench-analyze-track-b \
+  --results-dir /tmp/track_b_results \
+  --output-dir /tmp/track_b_analysis
 ```
 
-Full-scale studies are intentionally not run as part of the automated test suite.
+List Scheduling and HEFT are one-pass baselines. Their output is recorded once per instance and reused across the three search-budget comparisons; GA and Tabu Search use the requested repetitions for each budget. The archived full experiment and its analysis are in `results/track_b/evaluation_budget/`.
+
+## Output and statistical interpretation
+
+Run-level results are stored in JSONL with experiment metadata. Summary tables are derived from those records. The independent statistical unit is the graph skeleton: profile variants sharing a skeleton are paired conditions, not independent graph samples. Exact optimality gaps are reported only for instances with a proven exact reference.

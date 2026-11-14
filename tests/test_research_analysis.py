@@ -100,11 +100,11 @@ def test_cluster_matrix_drops_incomplete_profile_cluster():
 
 
 def test_analysis_smoke_archive_writes_outputs(tmp_path):
-    # Use the small, checked-in development integration archive. Its two selected instances
+    # Use the small, checked-in integration archive. Its two selected instances
     # do not form a complete 3x3 profile cluster, so no significance test should
     # be fabricated from them.
     project_root = Path(__file__).resolve().parents[1]
-    archive = project_root / "results" / "development_smoke_test" / "run_results.jsonl"
+    archive = project_root / "results" / "m3_smoke" / "run_results.jsonl"
     if not archive.is_file():
         pytest.skip("integration smoke archive is not present in source checkout")
     out = tmp_path / "analysis"

@@ -1,0 +1,3 @@
+track,comparison_family,n_pairwise_tests,adjustment,minimum_adjusted_p,n_adjusted_p_below_0_05,interpretation
+A,9 settings × 36 algorithm pairs,324,Global Holm across 324 Track A pairwise tests,0.0242119684535333,185,Some pairwise differences remain significant after global correction; strongest differences include weak random search versus stronger methods. Top-rank leaders are not uniformly separated.
+B,9 settings × 6 algorithm pairs,54,Global Holm across 54 Track B pairwise tests,1.0,0,"No individual pairwise comparison survives global Holm correction, despite significant omnibus tests."

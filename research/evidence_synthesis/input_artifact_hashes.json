@@ -1,0 +1,68 @@
+[
+  {
+    "artifact": "Track A M5 raw results",
+    "filename": "m5_results.zip",
+    "bytes": 37011460,
+    "sha256": "0f6a4229526f314f17e773464961f925e520e5694a6160fd38133761edea0356"
+  },
+  {
+    "artifact": "Track A M6 additions raw results",
+    "filename": "m6_results(1).zip",
+    "bytes": 6653199,
+    "sha256": "a322e11fc514d80464563fc29beeb62b6fa063e30b5f8eeb41a06a52260fe0b6"
+  },
+  {
+    "artifact": "Track A M6.1 Tabu raw results",
+    "filename": "m6_tabu_results.zip",
+    "bytes": 5044497,
+    "sha256": "176138eb3a9803405a8f474432b93bee78637548d704be1ab08220aa87876716"
+  },
+  {
+    "artifact": "Track A M7.1 confirmatory raw results",
+    "filename": "m7_1_confirmatory_results.zip",
+    "bytes": 224772829,
+    "sha256": "e9a1f3470cb7cfd7e8fd682a70247d9ab22f136bb77c09425d9648e7f0dab8da"
+  },
+  {
+    "artifact": "Track B M9 raw results",
+    "filename": "track_b_full_results.zip",
+    "bytes": 1791782,
+    "sha256": "5c72e8af01459f68479360c438845fc7bb07533cdde0d74ef31d37ddce38ef35"
+  },
+  {
+    "artifact": "Track A M5 analysis",
+    "filename": "m5_analysis_bundle.zip",
+    "bytes": 2054740,
+    "sha256": "8bdcc75cb58c4d358a2ffd9f468e7eb7f276f35a35dc6e985012fa5907563b6d"
+  },
+  {
+    "artifact": "Track A M6 analysis",
+    "filename": "m6_compact_combined_analysis.zip",
+    "bytes": 518204,
+    "sha256": "24152931607e8a0d8a2f6a53ae19359945e82fe255a8d69ced92e583b4b366fc"
+  },
+  {
+    "artifact": "Track A M6.1 analysis",
+    "filename": "m6_1_combined_analysis.zip",
+    "bytes": 286094,
+    "sha256": "a1dadd63313741f4be61b53202144a62bc3649466f84eb83d370e663c06425d0"
+  },
+  {
+    "artifact": "Track A M7.1 analysis",
+    "filename": "m7_1_confirmatory_analysis_bundle.zip",
+    "bytes": 2022137,
+    "sha256": "5aab6ac4b382f6528c137b67f81abe78990895c3a8f8e88bfeb1909568e01ab4"
+  },
+  {
+    "artifact": "Track B M9 analysis",
+    "filename": "track_b_full_analysis.zip",
+    "bytes": 49988,
+    "sha256": "e21782cdae07b81ede45c699d8308d0f0dfdee3815534d21c5561064f59e7a0b"
+  },
+  {
+    "artifact": "Source project before M10-A docs",
+    "filename": "hwsw-partitioning-benchmark-v0.10.0-m9.zip",
+    "bytes": 11027462,
+    "sha256": "1ccfc85cfe08a8d286909b72db48bb2e30d817c7926cecc6a53ab0333f474948"
+  }
+]

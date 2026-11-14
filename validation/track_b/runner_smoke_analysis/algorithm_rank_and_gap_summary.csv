@@ -1,0 +1,17 @@
+n_tasks,budget_evaluations,algorithm,mean_rank,median_rank,mean_relative_gap_to_best_pct,median_relative_gap_to_best_pct,cluster_bootstrap_gap_ci95_low,cluster_bootstrap_gap_ci95_high,n_independent_skeletons
+12,10,list_scheduling,2.5,2.5,0.0,0.0,0.0,0.0,5
+12,10,heft,2.5,2.5,0.0,0.0,0.0,0.0,5
+12,10,genetic_algorithm,2.5,2.5,0.0,0.0,0.0,0.0,5
+12,10,tabu_search,2.5,2.5,0.0,0.0,0.0,0.0,5
+12,30,list_scheduling,2.5,2.5,0.0,0.0,0.0,0.0,5
+12,30,heft,2.5,2.5,0.0,0.0,0.0,0.0,5
+12,30,genetic_algorithm,2.5,2.5,0.0,0.0,0.0,0.0,5
+12,30,tabu_search,2.5,2.5,0.0,0.0,0.0,0.0,5
+20,10,list_scheduling,2.5,2.5,0.0,0.0,0.0,0.0,5
+20,10,heft,2.5,2.5,0.0,0.0,0.0,0.0,5
+20,10,genetic_algorithm,2.5,2.5,0.0,0.0,0.0,0.0,5
+20,10,tabu_search,2.5,2.5,0.0,0.0,0.0,0.0,5
+20,30,list_scheduling,2.5,2.5,0.0,0.0,0.0,0.0,5
+20,30,heft,2.5,2.5,0.0,0.0,0.0,0.0,5
+20,30,genetic_algorithm,2.5,2.5,0.0,0.0,0.0,0.0,5
+20,30,tabu_search,2.5,2.5,0.0,0.0,0.0,0.0,5

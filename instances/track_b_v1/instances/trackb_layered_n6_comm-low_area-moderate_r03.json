@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "area_profile": "moderate",
+    "communication_profile": "low",
+    "communication_scale": 0.5,
+    "fpga_area_capacity": 11.0,
+    "generator_version": "track-b-synthetic-generator-v1.0",
+    "graph_depth": 4,
+    "graph_family": "layered",
+    "master_seed": 3284656921343116503,
+    "n_edges": 6,
+    "n_tasks": 6,
+    "suite_id": "hwsw-track-b-synthetic-v1",
+    "total_task_fpga_area": 18.0,
+    "track": "B"
+  },
+  "model_version": "track-b-v1.0",
+  "problem": {
+    "edges": [
+      {
+        "dst": "b0002",
+        "src": "b0000",
+        "transfer_time": 1.3537
+      },
+      {
+        "dst": "b0003",
+        "src": "b0000",
+        "transfer_time": 1.3744
+      },
+      {
+        "dst": "b0003",
+        "src": "b0001",
+        "transfer_time": 0.7827
+      },
+      {
+        "dst": "b0004",
+        "src": "b0002",
+        "transfer_time": 0.9861
+      },
+      {
+        "dst": "b0004",
+        "src": "b0003",
+        "transfer_time": 1.5115
+      },
+      {
+        "dst": "b0005",
+        "src": "b0004",
+        "transfer_time": 0.5595
+      }
+    ],
+    "fpga_area_capacity": 11.0,
+    "name": "trackb_layered_n6_comm-low_area-moderate_r03",
+    "tasks": [
+      {
+        "cpu_time": 44.0,
+        "fpga_area": 3.0,
+        "fpga_time": 30.7828,
+        "task_id": "b0000"
+      },
+      {
+        "cpu_time": 42.0,
+        "fpga_area": 4.0,
+        "fpga_time": 14.5195,
+        "task_id": "b0001"
+      },
+      {
+        "cpu_time": 43.0,
+        "fpga_area": 4.0,
+        "fpga_time": 24.7885,
+        "task_id": "b0002"
+      },
+      {
+        "cpu_time": 40.0,
+        "fpga_area": 1.0,
+        "fpga_time": 16.7306,
+        "task_id": "b0003"
+      },
+      {
+        "cpu_time": 35.0,
+        "fpga_area": 2.0,
+        "fpga_time": 14.3629,
+        "task_id": "b0004"
+      },
+      {
+        "cpu_time": 45.0,
+        "fpga_area": 4.0,
+        "fpga_time": 17.3554,
+        "task_id": "b0005"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "track": "B"
+}

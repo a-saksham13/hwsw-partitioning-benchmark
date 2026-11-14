@@ -1,0 +1,7 @@
+n_tasks,budget,independent_graph_clusters,mean_rank__genetic_algorithm,mean_rank__simulated_annealing,mean_rank__binary_pso,mean_rank__greedy_improvement,mean_rank__random_search
+12,120,25,2.2,2.92,2.6,2.68,4.6
+12,300,25,1.14,3.8,2.0,3.78,4.28
+40,400,25,1.28,1.72,3.04,4.28,4.68
+40,1000,25,1.04,2.84,3.76,2.36,5.0
+100,1000,25,1.0,2.0,3.0,5.0,4.0
+100,2500,25,1.0,2.0,3.24,3.8,4.96

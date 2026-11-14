@@ -1,0 +1,10 @@
+task_size,wall_time_budget_s,mean_rank_leader(s),best_mean_rank,mean_relative_gap_leader(s),minimum_mean_cluster_gap_pct,independent_graph_skeletons
+12,0.05,tabu_search,4.258333333333334,tabu_search,0.0006004371846186,20
+12,0.2,random_search; tabu_search,4.297222222222223,random_search; tabu_search,0.0,20
+12,0.8,random_search; tabu_search,4.311111111111112,random_search; tabu_search,0.0,20
+40,0.05,tabu_search_diversified,2.85,fm_partitioning,0.4065805943258843,20
+40,0.2,tabu_search_diversified,2.925,tabu_search,0.3630094674341911,20
+40,0.8,tabu_search_diversified,2.922222222222222,tabu_search,0.2890026305266843,20
+100,0.05,simulated_annealing,2.6416666666666666,simulated_annealing,0.8473002037897851,20
+100,0.2,genetic_algorithm,3.091666666666667,genetic_algorithm,1.780245567866715,20
+100,0.8,tabu_search_diversified,3.158333333333333,fm_partitioning,0.644507871683556,20

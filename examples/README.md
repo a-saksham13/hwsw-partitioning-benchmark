@@ -1,11 +1,10 @@
 # Examples
 
-This directory contains small, runnable demonstrations of the benchmark package.
+These small programs demonstrate the public Python API. They use frozen sample instances and are intended to show the data model and output format, not to reproduce the full benchmark studies.
 
-| File | Purpose |
-|---|---|
-| [`quickstart.py`](quickstart.py) | Builds a small example problem, runs a baseline method, and prints a structured result. |
-| [`compare_algorithms.py`](compare_algorithms.py) | Demonstrates how multiple methods can be evaluated on a common problem instance. |
-| [`quickstart_output.json`](quickstart_output.json) | Example output produced by the quick-start workflow. |
+- [`quickstart.py`](quickstart.py): loads a Track A instance, evaluates a simple assignment and runs selected optimization methods.
+- [`compare_algorithms.py`](compare_algorithms.py): demonstrates a small Track A comparison.
+- [`track_b_quickstart.py`](track_b_quickstart.py): loads a Track B task graph, creates a schedule and evaluates feasibility and makespan.
+- [`demo_output.json`](demo_output.json): example output from a small Track A demonstration.
 
-These examples are intended to illustrate the package API. Their outputs are not part of the research run totals and should not be mixed with the archived benchmark experiments.
+Run an example from the repository root after installing the package with `pip install -e .`.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hwsw-partitioning-benchmark"
-version = "0.8.1"
+version = "0.10.0"
 description = "A reproducible benchmark and statistical analysis framework for hardware/software partitioning algorithms"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -26,6 +26,11 @@ hwswbench-summarize-results = "hwswbench.analysis_cli:main"
 hwswbench-analyze = "hwswbench.research_analysis_cli:main"
 hwswbench-merge-results = "hwswbench.merge:main"
 hwswbench-analyze-time = "hwswbench.time_analysis:main"
+hwswbench-build-track-b-suite = "hwswbench.track_b.suite_cli:main"
+hwswbench-build-track-b-references = "hwswbench.track_b.reference_cli:main"
+hwswbench-run-track-b = "hwswbench.track_b.experiment_cli:main"
+hwswbench-analyze-track-b = "hwswbench.track_b.analysis_cli:main"
+hwswbench-validate-track-b = "hwswbench.track_b.validation_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

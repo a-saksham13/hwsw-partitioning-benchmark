@@ -1,8 +1,11 @@
 # Exact reference solutions
 
-The JSON files in this folder provide exhaustive optimum assignments and objective decompositions for small benchmark instances.
+These files contain proven optimum values and corresponding assignments or schedules for the small-instance subsets where exhaustive enumeration completed.
 
-- `exact_optima_core_v1.json`: exact references for the 90 12-task instances in the core suite.
-- `exact_optima_expanded_v2_5rep.json`: exact references for all 225 12-task instances in the expanded suite.
+| File | Benchmark | Coverage |
+|---|---|---|
+| `exact_optima_core_v1.json` | Track A core suite | All 90 twelve-task instances |
+| `exact_optima_expanded_v2_5rep.json` | Track A expanded suite | All 225 twelve-task instances |
+| `track_b_exact_v1.json` | Track B v1 | All 80 six-task instances |
 
-The expanded reference file is paired with the expanded suite manifest. It is not a reference for the 40-task or 100-task instances. Exact references are obtained by enumerating every binary assignment for each 12-task instance; there are 2^12 = 4,096 possible assignments per instance.
+An exact reference is a proven optimum only for the specific instance and model encoded in its matching suite. The Track A references do not establish optimality for 40- or 100-task instances; Track B references do not establish optimality for 12- or 20-task instances. The reference generators and validation procedures are part of the source code and are described in the documentation.

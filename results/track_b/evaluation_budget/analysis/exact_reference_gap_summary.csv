@@ -1,0 +1,13 @@
+n_tasks,budget_evaluations,algorithm,n_exact_instances,mean_optimality_gap_pct,median_optimality_gap_pct,instances_exact_at_median
+6,100,list_scheduling,80,1.1610783632397816,0.0,72
+6,100,heft,80,0.16531932621283296,0.0,76
+6,100,genetic_algorithm,80,0.0,0.0,80
+6,100,tabu_search,80,0.0,0.0,80
+6,500,list_scheduling,80,1.1610783632397816,0.0,72
+6,500,heft,80,0.16531932621283296,0.0,76
+6,500,genetic_algorithm,80,0.0,0.0,80
+6,500,tabu_search,80,0.0,0.0,80
+6,2000,list_scheduling,80,1.1610783632397816,0.0,72
+6,2000,heft,80,0.16531932621283296,0.0,76
+6,2000,genetic_algorithm,80,0.0,0.0,80
+6,2000,tabu_search,80,0.0,0.0,80

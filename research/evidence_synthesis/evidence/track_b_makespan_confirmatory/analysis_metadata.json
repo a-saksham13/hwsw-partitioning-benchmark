@@ -1,0 +1,52 @@
+{
+  "algorithms": [
+    "list_scheduling",
+    "heft",
+    "genetic_algorithm",
+    "tabu_search"
+  ],
+  "budgets": [
+    100,
+    500,
+    2000
+  ],
+  "expected_records_by_algorithm": {
+    "genetic_algorithm": 21600,
+    "heft": 240,
+    "list_scheduling": 240,
+    "tabu_search": 21600
+  },
+  "n_algorithms": 4,
+  "n_friedman_tests": 9,
+  "n_instances": 240,
+  "n_pairwise_tests": 54,
+  "n_records": 43680,
+  "n_task_sizes": [
+    6,
+    12,
+    20
+  ],
+  "outputs": [
+    "per_instance_algorithm_summary.csv",
+    "cluster_algorithm_summary.csv",
+    "algorithm_rank_and_gap_summary.csv",
+    "cluster_aware_friedman_tests.csv",
+    "pairwise_cluster_tests_holm.csv",
+    "exact_reference_gap_summary.csv",
+    "record_validation.csv",
+    "mean_rank_n6.png",
+    "mean_rank_n12.png",
+    "mean_rank_n20.png"
+  ],
+  "protocol": "m9-track-b-evaluation-budget-v1",
+  "track": "B",
+  "validation": {
+    "n_duplicate_keys": 0,
+    "n_exact_reference_records": 14560,
+    "n_feasible": 43680,
+    "n_infeasible": 0,
+    "n_manifest_mismatches": 0,
+    "n_missing_schedule": 0,
+    "n_records": 43680
+  }
+}

@@ -1,9 +1,5 @@
-# Research report
+# Reports
 
-The consolidated study is available in three synchronized formats:
+[`historical-track-a-evaluation-budget-study.md`](historical-track-a-evaluation-budget-study.md), with matching PDF and DOCX files, is an earlier report snapshot dated 11 November 2026. It covers Track A evaluation-budget experiments and predates the final wall-time and Track B studies. Statements about unfinished experiments in that document are historical.
 
-- [`evaluation-budget-study-report.md`](evaluation-budget-study-report.md): searchable source and easiest format for reviewing figures and tables in GitHub.
-- [`evaluation-budget-study-report.pdf`](evaluation-budget-study-report.pdf): fixed-layout report for reading and sharing.
-- [`evaluation-budget-study-report.docx`](evaluation-budget-study-report.docx): editable document version.
-
-The report covers the project motivation and literature, Track A problem definition, synthetic benchmark design, algorithm portfolio, main evaluation-budget results, initial pilot, timing calibration pilots, statistical methods, limitations, and reproducibility. It distinguishes the completed main comparison from the small timing pilots and from work that remains unimplemented.
+The completed cross-track research synthesis is [`../research/evidence_synthesis/FINAL_RESEARCH_SYNTHESIS.md`](../research/evidence_synthesis/FINAL_RESEARCH_SYNTHESIS.md).

@@ -1,0 +1,11 @@
+dimension,Track A,Track B
+Problem objective,"Minimize additive task execution cost plus cut-edge communication penalty, subject to total FPGA area capacity.",Minimize end-to-end makespan under precedence and resource scheduling constraints.
+Execution model,Each task is assigned to software or hardware; execution costs are summed. No temporal schedule or parallel overlap is evaluated.,One non-preemptive CPU core and one FPGA area pool; independent FPGA tasks may overlap when area allows.
+Communication,Fixed boundary-crossing edge penalty included in additive objective.,Fixed cross-domain communication delay represented as a precedence lag; no shared-bus contention.
+Task sizes,"12, 40, 100 tasks.","6, 12, 20 tasks."
+Synthetic graph families,"Chain, fork-join, layered, sparse-random, dense-random.","Chain, fork-join, layered, sparse-random."
+Independent skeletons in final inference,20 per task size in M6.1 holdout / M7.1 wall-time confirmatory set.,20 per task size (60 total).
+Exact references,12-task instances only; 180 held-out instances in M7.1.,All 80 six-task instances; no exact references for 12- or 20-task cases.
+Primary algorithm study,"Nine variants: Random Search, SA, GA, BPSO, Greedy, original Tabu, diversified Tabu, FM-style, Iterated Hill Climbing.","List Scheduling, HEFT-inspired, GA, Tabu Search."
+Final experimental budget,"Wall time: 0.05, 0.20, 0.80 seconds; stochastic 30 repeats, deterministic 5 timing repeats.","Objective evaluations: 100, 500, 2,000; GA/Tabu 30 repeats, constructive baselines one pass."
+Do not compare directly,Objective values are additive abstract cost units; not makespan.,Makespan is a time-based schedule metric; not the Track A additive objective.

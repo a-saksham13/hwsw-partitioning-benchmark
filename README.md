@@ -1,202 +1,178 @@
 # Reproducible Benchmarking for Hardware/Software Partitioning
 
-A research framework and experimental study for comparing algorithms that assign tasks in an embedded application to software or dedicated hardware under a shared hardware-area limit.
+This repository contains a research framework for comparing algorithms that decide which parts of an embedded application should run in software or dedicated hardware. It includes two related but deliberately separate benchmark problems, frozen synthetic task-graph datasets, optimization and scheduling algorithms, exact small-instance references, experiment records, statistical analyses, and reproducibility material.
 
-The repository includes the Python implementation, tests, two frozen benchmark suites, exact small-instance references, raw experiment archives, analysis tables, plotting scripts, figures, technical notes, and a consolidated research report.
+The central research question is **how algorithm performance changes with the problem being solved, the size and structure of the application, and the amount of computation available**.
 
-## At a glance
+![Overview of the two benchmark tracks](figures/models/two_track_overview.png)
 
-| Item | Included work |
-|---|---:|
-| Frozen synthetic task-graph instances | **675** in the expanded suite, plus 270 in the earlier core suite |
-| Graph families | 5 |
-| Task sizes | 12, 40, and 100 tasks |
-| Independent graph skeletons in expanded suite | 75 |
-| Algorithm variants in the main comparison | 9 |
-| Main evaluation-budget run records | **286,200** |
-| Initial 12-task pilot records | 21,780 |
-| Process-CPU-time pilot records | 1,215 |
-| Elapsed wall-time pilot records | 1,395 |
-| Research run records across these four study groups | **310,590** |
-| Exact references in expanded suite | 225 (all 12-task instances) |
+## Research design
 
-A separate 52-record development smoke test is included as a software check and is not counted in the research total above.
+An application is represented as a directed acyclic graph (DAG). Each node is a task, and each directed edge means that one task depends on the output of another. The project studies two different ways of turning that application graph into a hardware/software design.
 
-## What problem is studied?
+### Track A — area-constrained additive-cost partitioning
 
-Each task is assigned either to software or to hardware. Hardware can have a lower task cost, but it consumes a limited area budget. A communication cost is added when a dependency connects tasks assigned to different platforms.
+Track A decides whether each task runs in software or hardware. Hardware may execute a task at a lower estimated cost, but each hardware task consumes part of a fixed area budget. A communication penalty is added when a dependency connects tasks assigned to different platforms.
 
-![Illustration of the assignment model](figures/problem_model.png)
+The objective is the sum of task implementation costs and boundary-crossing communication penalties:
 
-The benchmark minimizes the sum of task costs and hardware/software boundary costs, subject to a hardware-area limit. In the model, `x = 0` means software and `x = 1` means hardware.
+$$
+\min \sum_{i\in V}\big[(1-x_i)t_i^{SW}+x_i t_i^{HW}\big]
++\sum_{(i,j)\in E}c_{ij}|x_i-x_j|
+$$
 
-**Scope boundary:** this is a synthetic, area-constrained additive-cost assignment problem. It is not an end-to-end execution-time or makespan model. It does not schedule tasks, model CPU/FPGA overlap or bus contention, or use measurements from a physical processor or FPGA. The DAG represents dependencies for boundary-cost calculation; it is not used to simulate a schedule. The benchmark is not claimed to represent every embedded application.
+subject to the hardware-area limit:
 
-The mathematical definition and assumptions are in [`docs/problem-formulation.md`](docs/problem-formulation.md). The suite generation rules are in [`docs/benchmark-suite-v1.md`](docs/benchmark-suite-v1.md) and [`docs/expanded-benchmark-design.md`](docs/expanded-benchmark-design.md).
+$$
+\sum_{i\in V}a_i x_i\leq A_{\max},\qquad x_i\in\{0,1\}.
+$$
 
-## Benchmark design
+Here, `x = 0` means software and `x = 1` means hardware. The DAG determines which tasks communicate, but Track A does **not** schedule tasks in time. Its objective is an additive cost measure, not end-to-end latency or makespan.
 
-The expanded suite contains 675 frozen JSON instances:
+![Track A area-constrained partitioning model](figures/models/track_a_additive_cost_model.png)
 
-- **Graph families:** chain, fork-join, layered, sparse-random, and dense-random.
-- **Task counts:** 12, 40, and 100.
-- **Communication profiles:** compute-dominant, balanced, and communication-dominant.
-- **Hardware-area profiles:** tight, moderate, and loose.
-- **Independent replicates:** five graph skeletons per family and task size.
+The expanded Track A suite contains **675 instances** across five graph families, three task sizes (12, 40 and 100), three communication profiles, three area profiles and five independent graph replicates. Each graph skeleton appears in nine paired communication/area conditions. These nine variants are related observations, not nine independent graphs. There are 25 independent graph skeletons per task size in the full suite.
 
-Each graph skeleton is reused across its nine communication/area combinations. Those nine conditions are paired variants of the same skeleton, not nine independent graphs. The expanded design therefore has 75 independent skeletons. The earlier core suite contains two replicates per family and size (270 instances).
+The suite has exact exhaustive references for all **225 twelve-task instances**. The larger instances do not have proven exact references in this release.
 
-Exhaustive optimum references are supplied for all 225 expanded-suite 12-task instances. The 40-task and 100-task suite instances do not have proven exact references in this release.
+The nine algorithm variants are Random Search, Simulated Annealing, Genetic Algorithm (GA), Binary Particle Swarm Optimization (BPSO), Greedy Improvement, original Tabu Search, diversified Tabu Search, an area-constrained FM-style partition refiner, and Iterated Hill Climbing.
 
-## Algorithms compared
+### Track B — scheduling-aware partitioning
 
-The main evaluation-budget study compares nine variants using the same objective evaluator:
+Track B includes execution order and resource use. The initial architecture has one non-preemptive CPU core and one FPGA fabric with a shared area capacity. Each task is assigned to the CPU or FPGA and scheduled subject to DAG dependencies. FPGA tasks may overlap when their combined area fits; CPU tasks cannot overlap. A dependency crossing between the CPU and FPGA adds a fixed communication delay.
 
-1. Random Search
-2. Simulated Annealing
-3. Genetic Algorithm
-4. Binary Particle Swarm Optimization
-5. Greedy Improvement
-6. Original Tabu Search
-7. Diversified Tabu Search
-8. Area-constrained FM-style partition refinement
-9. Iterated Hill Climbing
+The objective is to minimize the finish time of the entire application:
 
-The FM-style method is an area-constrained adaptation using single-task moves and best-prefix retention. It should not be described as a direct implementation of a balanced graph-bisection algorithm. The diversified Tabu method adds a bounded exchange neighbourhood and seeded near-tie selection while preserving the original Tabu implementation as a separate comparison method. Method details and defaults are in [`docs/algorithm-baselines-v1.md`](docs/algorithm-baselines-v1.md), [`docs/additional-search-algorithms.md`](docs/additional-search-algorithms.md), and [`docs/tabu-search-diversification.md`](docs/tabu-search-diversification.md).
+$$
+\min C_{\max},\qquad C_{\max}=\max_i f_i.
+$$
 
-## Main evaluation-budget findings
+![Track B CPU and FPGA scheduling architecture](figures/models/track_b_architecture.png)
 
-The 286,200-record comparison used objective-evaluation limits scaled by task size. Stochastic algorithms were run 30 times per instance and budget; deterministic methods were run once. The confirmatory analysis excludes the five calibration skeletons in each task-size group, leaving 180 instances and 20 independent graph skeletons per size.
+The Track B v1 suite contains **240 instances** across four graph families, three task sizes (6, 12 and 20), two communication profiles, two FPGA-area profiles and five independent graph replicates. Each graph skeleton has four paired profile variants, giving 20 independent graph skeletons per task size and 60 overall. All **80 six-task instances** have exhaustive exact references.
 
-There is no single best algorithm across all settings. FM-style partitioning has the best mean rank at 12 tasks/120 evaluations and 40 tasks/1,000 evaluations. GA is best-ranked at 12 tasks/300, 40 tasks/400, and both 100-task budgets. After correction for multiple comparisons, the GA/FM difference at 40 tasks/1,000 evaluations and GA's lead at both 100-task budgets are statistically distinguishable. The other top-versus-runner-up comparisons are not.
+Track B compares List Scheduling, a HEFT-inspired scheduler, GA and Tabu Search. The HEFT method is adapted to the project's single-CPU / cumulative-area FPGA model; it is not a verbatim implementation of every feature in the original HEFT algorithm.
 
-![Mean algorithm ranks for 100-task instances](figures/evaluation_budget/01_mean_ranks_n100.png)
+Track B v1 uses fixed communication delays as precedence lags. It does not model a contended communication bus, DMA scheduling, multiple CPU cores, FPGA reconfiguration, power, or measured physical-platform execution times.
 
-![Performance profiles for 100-task instances](figures/evaluation_budget/02_performance_profiles_n100.png)
+## Main experimental evidence
 
-![Exact optimality gaps for held-out 12-task instances](figures/evaluation_budget/03_n12_exact_optimality_gaps.png)
+The project preserves raw run-level records separately from summary tables. The JSONL records and the frozen instance files are the source data; CSV summaries, statistical tables and figures are derived outputs.
 
-![Convergence summaries for 100-task instances](figures/evaluation_budget/08_convergence_n100.png)
+### Track A results
 
-The exact 12-task comparison shows small median-run gaps for several methods. No proven-optimality claim is made for 40-task or 100-task instances. The complete tables and statistical details are in [`analysis/`](analysis/README.md) and the [consolidated research report](reports/evaluation-budget-study-report.md).
+The evaluation-budget comparison contains **286,200 records** across the original five-algorithm study, the local-search additions and the diversified Tabu follow-up. Its confirmatory summaries group the paired profile variants by graph skeleton and exclude the five calibration skeletons per task size, leaving 20 independent skeletons and 180 instances per size for held-out inference.
 
-### Tabu Search diversity finding
+The final wall-time comparison contains **356,400 records** across nine algorithm variants, three wall-time budgets (50 ms, 200 ms and 800 ms), three task sizes and the same 180-instance held-out subset. Seven stochastic algorithms use 30 runs; the two deterministic algorithms use five timing repetitions. The primary clock is elapsed wall time measured with `perf_counter_ns`. Process CPU-time readings on the recorded Windows host are coarse and are retained only as secondary diagnostics.
 
-Diversified Tabu Search returns more distinct final assignments on larger graphs, but that additional diversity does not produce a consistent improvement in objective quality. In the held-out comparison, original Tabu Search is significantly better at 100 tasks and 1,000 evaluations after correction. The original method remains the stronger default for this benchmark; the diversified method is retained as an exploration variant.
+There is no single descriptive leader across all Track A sizes and budgets. The mean-rank leader and the lowest mean relative-gap method are not always the same. The nine cluster-aware omnibus tests are significant after correction, while the full pairwise table is needed to distinguish broad differences from leader-versus-runner-up claims.
 
-![Distinct assignments produced by original and diversified Tabu Search](figures/evaluation_budget/04_tabu_assignment_diversity.png)
+![Track A mean algorithm ranks across sizes and wall-time budgets](research/evidence_synthesis/figures/track_a_mean_rank_heatmap.png)
 
-![Paired objective-quality difference for the two Tabu variants](figures/evaluation_budget/05_tabu_quality_difference.png)
+The heatmap summarizes nine methods across three task sizes and three elapsed-time budgets. Lower ranks indicate better relative performance within each comparison.
 
-## Earlier 12-task pilot
+![Track A algorithm ranks by task size under elapsed-time limits](figures/research_summary/track_a_wall_time_mean_rank_n100.png)
 
-An earlier pilot evaluated the first five methods on 90 twelve-task instances. These were formed from five graph families, two independent graph replicates per family, and nine paired communication/area variants per graph skeleton. The study used 120- and 300-evaluation budgets and 30 repetitions for each stochastic method, producing 21,780 run records.
+![Track A exact-optimum hit rates on twelve-task instances](figures/research_summary/track_a_exact_optimum_hit_rate_n12.png)
 
-GA had the best overall mean rank at both budgets in this pilot. BPSO was the next strongest stochastic method at the higher budget, while Random Search was generally weakest. Greedy Improvement was competitive at the lower budget but did not benefit from the larger cap after reaching a one-task local optimum. The 90 files represent only ten independent graph skeletons, so these findings are an early, small-sample comparison rather than the main confirmatory result.
+![Track A objective-evaluation throughput by task size](figures/research_summary/track_a_evaluation_throughput_by_size.png)
 
-![Performance profiles from the earlier 12-task pilot](figures/initial_pilot/performance_profiles.png)
+The exact-reference analysis is limited to twelve-task instances. For example, at 200 ms and 800 ms, the median solution reaches the proven optimum on every held-out instance for both Random Search and original Tabu Search. This is a per-instance median-run statement, not a claim that every stochastic run reaches the optimum.
 
-![Exact optimality gaps from the earlier 12-task pilot](figures/initial_pilot/exact_optimality_gaps.png)
+A separate Tabu diversification experiment found that the diversified version produces more distinct final assignments on larger graphs, but that increased diversity does not reliably improve solution quality. The original Tabu Search remains a useful baseline and is retained separately.
 
-The complete pilot records and supporting statistics are in [`results/initial_12task_pilot/`](results/initial_12task_pilot/README.md) and [`results/initial_12task_pilot_analysis/`](results/initial_12task_pilot_analysis/README.md).
+### Track B results
 
-## Time-budget calibration pilots
+The complete Track B experiment contains **43,680 records** across 240 instances and three objective-evaluation budgets (100, 500 and 2,000). GA and Tabu Search use 30 repetitions for each instance and budget. List Scheduling and HEFT are one-pass, budget-independent methods: each is recorded once per instance and its result is reused across budget comparisons.
 
-The repository also includes two separate timing pilots. They are useful for checking timing behaviour and selecting candidate budgets, but neither is a confirmatory algorithm-ranking study.
+Tabu Search has the best descriptive mean rank on twelve- and twenty-task instances; GA and Tabu Search tie on six-task instances. On the 80 exact six-task instances, the median result reaches the proven optimum for all instances for both GA and Tabu Search. HEFT reaches the optimum on 76 of 80 median instance results, and List Scheduling on 72 of 80.
 
-**Process CPU-time pilot:** 1,215 records across 15 selected instances. On the recorded Windows host, the effective `process_time()` updates occurred in 15.625 ms steps, and 124 records had zero measured CPU time. This makes very short process-CPU deadlines unreliable on that environment. The raw data and analysis are under [`results/time_budget_pilots/cpu_time/`](results/time_budget_pilots/cpu_time/).
+All nine cluster-aware omnibus comparisons are significant after correction. However, none of the 54 individual pairwise comparisons remains significant after the global Holm correction. The defensible finding is that the algorithm performance distributions differ overall and Tabu Search is a strong descriptive performer on larger Track B instances; the analysis does not establish a corrected pairwise win over GA or the constructive baselines in every setting.
 
-![Process CPU-time pilot ranks for 100-task instances](figures/cpu_time_pilot/rank_vs_budget_n100.png)
+![Track B mean algorithm ranks across sizes and evaluation budgets](research/evidence_synthesis/figures/track_b_mean_rank_heatmap.png)
 
-**Elapsed wall-time calibration pilot:** 1,395 records across 15 selected instances. The primary `perf_counter_ns()` clock showed 100 ns observed increments. Maximum recorded deadline overshoot was 14.81 ms for 12-task cases, 6.97 ms for 40-task cases, and 3.01 ms for 100-task cases. The pilot selected 0.05 s, 0.20 s, and 0.80 s as candidate budgets for a future held-out study.
+![Track B median runtime by algorithm and task size](research/evidence_synthesis/figures/track_b_runtime_by_budget.png)
 
-![Elapsed wall-time pilot ranks for 100-task instances](figures/wall_time_pilot/mean_rank_n100.png)
+![Track B mean algorithm ranks by task size and evaluation budget](figures/track_b/track_b_mean_rank_heatmap.png)
 
-![Objective evaluations per second in the wall-time pilot](figures/wall_time_pilot/evaluations_per_second_n100.png)
+### Reading the results across tracks
 
-**Important:** the full confirmatory CPU-time and wall-time experiments have not been run. The time-budget results in this repository are calibration pilots only. Their five selected graph skeletons per size are too few for population-wide statistical conclusions. The timing modes are separate from the evaluation-count protocol and must not be pooled as though they used the same budget.
+The two tracks support the conclusion that algorithm performance is sensitive to the problem formulation, task-graph size and computational budget. Their numerical objectives must **not** be placed on a common scale: Track A reports an additive cost, while Track B reports makespan. The tracks also differ in architecture, suite families, task sizes, search encodings and budget units. They are not a controlled experiment in which only the objective function changes, so the results do not isolate a causal effect of formulation alone.
 
-See [`docs/process-cpu-time-budgeting.md`](docs/process-cpu-time-budgeting.md) and [`docs/wall-time-budgeting-and-calibration.md`](docs/wall-time-budgeting-and-calibration.md) for clock definitions, exclusions, and the candidate wall-time protocol.
+## Statistical approach
 
-## Reproducing the work
+The benchmark generators deliberately reuse the same graph skeleton across multiple communication/area conditions. Those variants are paired conditions. For confirmatory comparisons, the independent unit is the underlying graph skeleton, not each JSON instance and not each repeated algorithm run.
 
-The package supports Python 3.10 or later. The core benchmark and heuristic implementations have no mandatory third-party runtime dependencies. Optional dependencies are grouped in `pyproject.toml`.
+The final comparisons use 20 independent graph skeletons per task size. Repeated stochastic runs are summarized within an instance, and paired profile variants are grouped before inference. Omnibus comparisons use cluster-aware Friedman permutation tests; pairwise comparisons use paired rank tests with Holm correction across the stated comparison family. Bootstrap intervals resample graph-skeleton clusters. Exact optimality gaps are reported only where an exact reference was actually generated and verified.
+
+The evidence register in [`research/evidence_synthesis/EVIDENCE_AND_PROVENANCE.md`](research/evidence_synthesis/EVIDENCE_AND_PROVENANCE.md) records source archive hashes, suite manifests, exact-reference hashes and the study designs.
+
+## Reproducing the project
+
+Python 3.10 or later is required. The core problem models and heuristic algorithms use the Python standard library. Optional dependencies provide MILP solving and analysis/plotting; development dependencies provide testing and linting.
 
 ```bash
 python -m venv .venv
-# Linux/macOS
-source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
 python -m pip install -e ".[dev,analysis,ilp]"
 python -m pytest -q
 ```
 
-The frozen instance files and their SHA-256 manifests are the source of truth. The repository includes the original experiment archives, so the consolidated evaluation-budget tables and figures can be regenerated without rerunning the algorithms:
+A basic example is available at [`examples/quickstart.py`](examples/quickstart.py). A Track B example is available at [`examples/track_b_quickstart.py`](examples/track_b_quickstart.py).
+
+The frozen instances and exact references are already included. For Track B, a complete experiment can be run with:
 
 ```bash
-python scripts/analyze_results.py \
-  --m5 results/raw_archives/evaluation_budget_baseline_runs.zip \
-  --m6 results/raw_archives/evaluation_budget_local_search_additions.zip \
-  --m6-1 results/raw_archives/evaluation_budget_tabu_diversification.zip \
-  --output-dir analysis \
-  --permutations 50000
+hwswbench-run-track-b \
+  --suite-root instances/track_b_v1 \
+  --output-dir /tmp/track_b_results \
+  --algorithms list_scheduling heft genetic_algorithm tabu_search \
+  --budgets 100 500 2000 \
+  --runs 30 \
+  --base-seed 20261113 \
+  --reference-file references/track_b_exact_v1.json
 
-python scripts/analyze_convergence.py \
-  --m5 results/raw_archives/evaluation_budget_baseline_runs.zip \
-  --m6 results/raw_archives/evaluation_budget_local_search_additions.zip \
-  --m6-1 results/raw_archives/evaluation_budget_tabu_diversification.zip \
-  --analysis-dir analysis \
-  --output analysis/heldout_convergence_summary.csv
-
-python scripts/generate_plots.py \
-  --analysis-dir analysis \
-  --output-dir figures/evaluation_budget \
-  --dpi 180
+hwswbench-analyze-track-b \
+  --results-dir /tmp/track_b_results \
+  --output-dir /tmp/track_b_analysis
 ```
 
-The command-line option names retain their historical `--m5`, `--m6`, and `--m6-1` labels for compatibility with the source scripts; the repository's archive filenames and documentation use descriptive names.
+Track A's evaluation-budget, process-CPU-time and wall-time modes are documented in [`docs/track-a-evaluation-budget-protocol.md`](docs/track-a-evaluation-budget-protocol.md), [`docs/track-a-process-cpu-time-study.md`](docs/track-a-process-cpu-time-study.md) and [`docs/track-a-wall-time-study.md`](docs/track-a-wall-time-study.md). Track B's model, methods and benchmark settings are documented in [`docs/track-b-problem-formulation.md`](docs/track-b-problem-formulation.md), [`docs/track-b-benchmark-suite-v1.md`](docs/track-b-benchmark-suite-v1.md) and [`docs/track-b-algorithms-and-benchmarking.md`](docs/track-b-algorithms-and-benchmarking.md).
 
-The timing-pilot JSONL files are already extracted alongside their original raw ZIP archives. For example:
+The full experiment commands are also described in [`experiments/README.md`](experiments/README.md). Full-scale research experiments are not part of the automated test suite.
 
-```bash
-hwswbench-analyze-time \
-  results/time_budget_pilots/wall_time/raw/task_100/run_results.jsonl \
-  --output-dir /tmp/wall-time-analysis
-```
+## Repository map
 
-The experiment runner can also be used for smaller controlled runs. Its options are documented in [`experiments/README.md`](experiments/README.md). Full-scale runs are deliberately not part of the test suite.
+| Location | Contents |
+|---|---|
+| `src/hwswbench/` | Track A and Track B models, algorithms, evaluators, experiment runners and analysis tools |
+| `tests/` | Automated checks for model correctness, feasibility, algorithms, experiment records and analysis |
+| `instances/` | Frozen Track A core/expanded suites and Track B v1 suite |
+| `references/` | Exhaustive exact references for the supported small-instance subsets |
+| `results/track_a/` | Track A raw archives, calibration pilots, confirmatory results and summaries |
+| `results/track_b/` | Full Track B experiment archive and analysis outputs |
+| `validation/` | Development and software-validation smoke records, clearly separated from research results |
+| `figures/` | Curated plots and model diagrams used by the documentation |
+| `research/evidence_synthesis/` | Cross-track summary, evidence tables and provenance register |
+| `reports/` | Earlier Track A report files and report index |
+| `metadata/` | File hashes, benchmark asset inventory and release checks |
+| `docs/`, `experiments/` | Problem definitions, benchmark design, methods and reproduction protocols |
+| `scripts/` | Reusable Track A analysis and plotting scripts |
+| `references.bib` | Selected literature used to position the work |
 
-## Repository layout
+## Scope and limitations
 
-```text
-src/hwswbench/       Benchmark model, algorithms, experiment runner and analysis modules
- tests/              Automated correctness and protocol tests
- instances/          Frozen core and expanded synthetic benchmark suites
- references/         Exhaustive optimum references for 12-task instances
- results/             Raw archives, pilot runs and derived pilot analysis
- analysis/             Consolidated evaluation-budget result tables
- figures/              Plots for the main study and timing pilots
- scripts/              Reproducible analysis and plotting scripts
- docs/                 Problem definition, benchmark design and study protocols
- reports/              Consolidated research report in Markdown, PDF and DOCX
- references.bib       BibTeX references
-```
-
-See the README in each major folder for a precise file guide. [`metadata/archive_manifest.csv`](metadata/archive_manifest.csv) records raw archive sizes, run counts, and SHA-256 hashes.
-
-## Research limitations and interpretation
-
-- All benchmark instances are synthetic; no real embedded application workload or physical platform was measured.
-- The objective is additive and area-constrained. It is not a schedule or end-to-end latency measure.
-- Algorithm rankings depend on task size, evaluation budget, and benchmark profile.
-- Exact optimality references are available only for 12-task instances.
-- The main inference uses 20 independent held-out graph skeletons per task size. Nine profile variants and repeated stochastic runs are not treated as independent graph samples.
-- The recorded timing measurements are from one Windows host and one Python environment. They should not be generalized to other machines.
-- CPU-time and wall-time findings are from small calibration pilots; no confirmatory time-budget comparison is reported.
-- A scheduling-aware model, measured platform costs, energy or power constraints, and risk-aware optimization are not implemented.
-
-These limitations define the scope of the conclusions; they do not invalidate the controlled comparison for the stated synthetic model.
+- Both benchmark suites contain synthetic DAGs. The final studies do not validate the methods on an application-derived industrial workload or a physical CPU/FPGA implementation.
+- Track A is an area-constrained additive-cost model, not a temporal scheduler.
+- Track B v1 uses one CPU core, one FPGA fabric and fixed communication lags; shared-bus contention and DMA scheduling are outside its scope.
+- The Track A FM-style method is an area-constrained adaptation, not a claim of exact reproduction of classic balanced graph-bisection FM. Track B's HEFT method is HEFT-inspired and adapted to the stated architecture.
+- Search parameters represent selected configurations, not an exhaustive hyperparameter study for every algorithm.
+- Exact references cover only the Track A twelve-task subset and Track B six-task subset.
+- The confirmatory statistical sample is 20 independent graph skeletons per task size. Family-specific comparisons should be treated as exploratory unless they have adequate independent replication and a pre-specified analysis.
+- Runtime measurements are machine- and environment-dependent. Track A's wall-time results were collected on the recorded Windows environment; process CPU-time resolution was too coarse for short deadlines.
+- Two extreme host-pause records remain in the Track A wall-time raw archive and are explicitly flagged. A sensitivity analysis excluding them leaves the reported mean ranks unchanged. The cause cannot be determined from the recorded data.
 
 ## References
 
-The main literature reviewed for the study is listed in [`references.bib`](references.bib) and summarized in the consolidated report. Key references include surveys of HW/SW co-design, early partitioning formulations, GA/PSO methods, graph-partitioning heuristics, tabu-based search, and specialized local-search methods.
+The selected research literature is listed in [`references.bib`](references.bib) and summarized in the research synthesis.

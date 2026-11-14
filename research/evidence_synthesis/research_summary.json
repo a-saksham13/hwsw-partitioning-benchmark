@@ -1,0 +1,86 @@
+{
+  "project": "HW-SW Partitioning Benchmark",
+  "software_release": "v0.10.0",
+  "track_a": {
+    "expanded_suite_instances": 675,
+    "task_sizes": [
+      12,
+      40,
+      100
+    ],
+    "graph_families": [
+      "chain",
+      "fork_join",
+      "layered",
+      "sparse_random",
+      "dense_random"
+    ],
+    "suite_graph_skeletons_per_size": 25,
+    "evaluation_budget_records": 286200,
+    "evaluation_budget_archive_groups": {
+      "baseline_portfolio_records": 163350,
+      "local_search_additions_records": 82350,
+      "tabu_diversification_records": 40500
+    },
+    "wall_time_confirmatory_records": 356400,
+    "wall_time_algorithms": 9,
+    "wall_time_budgets_seconds": [
+      0.05,
+      0.2,
+      0.8
+    ],
+    "wall_time_instances_per_size": 180,
+    "wall_time_independent_skeletons_per_size": 20,
+    "stochastic_runs": 30,
+    "deterministic_timing_repeats": 5,
+    "exact_reference_task_size": 12,
+    "host_pause_records": 2,
+    "wall_time_omnibus_tests": 9,
+    "wall_time_omnibus_all_holm_significant": true,
+    "wall_time_pairwise_tests": 324,
+    "wall_time_pairwise_global_holm_significant": 185
+  },
+  "track_b": {
+    "suite_instances": 240,
+    "task_sizes": [
+      6,
+      12,
+      20
+    ],
+    "graph_families": [
+      "chain",
+      "fork_join",
+      "layered",
+      "sparse_random"
+    ],
+    "graph_skeletons_total": 60,
+    "graph_skeletons_per_size": 20,
+    "exact_references": 80,
+    "algorithms": [
+      "list_scheduling",
+      "heft",
+      "genetic_algorithm",
+      "tabu_search"
+    ],
+    "evaluation_budgets": [
+      100,
+      500,
+      2000
+    ],
+    "records": 43680,
+    "all_records_feasible": true,
+    "omnibus_tests": 9,
+    "omnibus_all_holm_significant": true,
+    "pairwise_tests": 54,
+    "pairwise_global_holm_significant": 0
+  },
+  "interpretive_guardrails": [
+    "Track A objective values and Track B makespan values are not directly comparable.",
+    "Track A exact references cover twelve-task instances; Track B exact references cover six-task instances.",
+    "Track A elapsed wall time is primary; Windows process CPU-time readings are coarse and secondary.",
+    "Two extreme Track A host-pause records are retained and flagged; ranks are unchanged in the supplied sensitivity analysis.",
+    "Track B omnibus tests are significant after correction, but no pairwise contrast survives global Holm correction across 54 tests.",
+    "Best algorithms are descriptive leaders unless a relevant corrected pairwise comparison supports a superiority claim."
+  ],
+  "project_release": "0.10.0"
+}

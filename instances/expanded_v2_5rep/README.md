@@ -1,9 +1,9 @@
-# Expanded five-replicate synthetic benchmark suite
+# Track A expanded benchmark suite
 
-The expanded suite contains 675 frozen JSON instances across five graph families, three task sizes (12, 40, 100), three communication profiles, three hardware-area profiles, and five independent graph replicates per family and task size.
+This frozen suite contains 675 synthetic DAG instances across five graph families (`chain`, `fork_join`, `layered`, `sparse_random`, `dense_random`), three task sizes (12, 40 and 100), three communication profiles, three hardware-area profiles and five independent graph replicates.
 
-The design has 75 independent graph skeletons. Each skeleton is represented by nine paired communication/area conditions. Those conditions reuse the same task graph and paired task-cost data; they are repeated experimental conditions, not nine independent skeletons.
+Each graph skeleton is reused across the nine communication/area combinations. The nine resulting JSON instances are paired conditions, not nine independent graphs. The suite has 75 independent skeletons in total and 25 per task size.
 
-Exhaustive references are available for all 225 12-task instances in [`../../references/exact_optima_expanded_v2_5rep.json`](../../references/exact_optima_expanded_v2_5rep.json). The 40-task and 100-task instances have no exact reference in this release.
+All 225 twelve-task instances have exhaustive exact references in [`../../references/exact_optima_expanded_v2_5rep.json`](../../references/exact_optima_expanded_v2_5rep.json). No proven exact references are included for 40- or 100-task instances.
 
-The master manifest is `manifest.json`. Its SHA-256 is `c18448382f4c171ef498003e74b7969d0831d5e1bb96c6bb580ce99701506d97`. The manifest and the instance JSON files should be preserved together when the suite is cited or redistributed.
+`manifest.json` records the generator configuration, seed, instance IDs and file hashes. The JSON files under `instances/` are the frozen inputs used by the Track A experiments.

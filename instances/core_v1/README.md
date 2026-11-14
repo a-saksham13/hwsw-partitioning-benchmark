@@ -1,7 +1,10 @@
-# Core synthetic benchmark suite
+# hwsw-partitioning-core-v1 frozen instances
 
-This folder contains the frozen `hwsw-partitioning-core-v1` suite. It has 270 JSON instances: five graph families × three task sizes × three communication profiles × three hardware-area profiles × two graph replicates.
+This directory contains the frozen synthetic Track A benchmark instances and `manifest.json`.
 
-The core suite is the earlier two-replicate design. The expanded 675-instance suite is in [`../expanded_v2_5rep/`](../expanded_v2_5rep/README.md) and is used for the main nine-algorithm comparison.
+- `manifest.json` lists every instance, its factors, relative path and SHA-256 digest.
+- `instances/*.json` contains the exact task costs, edge weights and hardware-area limit used by the evaluator.
+- The suite has 270 instances: 5 graph families × 3 task counts × 3 communication profiles × 3 area profiles × 2 replicates.
+- The exact optimum reference archive for the 90 twelve-task instances is in `../../references/exact_optima_core_v1.json`.
 
-`manifest.json` records instance identifiers and integrity information. The contents of `instances/` are frozen inputs; changing an instance requires a new suite version and manifest.
+Do not edit these JSON files in place. If the generator or model definition changes, create and document a new suite/model version. Reproduce the suite using `hwswbench-build-suite --output-dir instances/core_v1` from the project root, then compare the manifest hashes.

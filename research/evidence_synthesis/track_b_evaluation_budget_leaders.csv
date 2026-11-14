@@ -1,0 +1,10 @@
+task_size,evaluation_budget,mean_rank_leader(s),best_mean_rank,mean_relative_gap_leader(s),minimum_mean_relative_gap_pct,independent_graph_skeletons
+6,100,genetic_algorithm; tabu_search,2.4125,genetic_algorithm; tabu_search,0.0,20
+6,500,genetic_algorithm; tabu_search,2.4125,genetic_algorithm; tabu_search,0.0,20
+6,2000,genetic_algorithm; tabu_search,2.4125,genetic_algorithm; tabu_search,0.0,20
+12,100,tabu_search,2.3625,tabu_search,0.0,20
+12,500,tabu_search,2.4,tabu_search,0.0157506568838616,20
+12,2000,tabu_search,2.39375,tabu_search,0.0134894070936872,20
+20,100,tabu_search,2.25,tabu_search,0.0,20
+20,500,tabu_search,2.2625,tabu_search,0.0,20
+20,2000,tabu_search,2.275,tabu_search,0.0004697500255351,20

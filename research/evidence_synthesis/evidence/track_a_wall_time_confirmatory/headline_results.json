@@ -1,0 +1,92 @@
+[
+  {
+    "task_size": 12,
+    "budget_seconds": 0.05,
+    "best_by_mean_rank": "tabu_search",
+    "best_mean_rank": 4.258333333333334,
+    "second_by_mean_rank": "iterated_hill_climbing",
+    "second_mean_rank": 4.3277777777777775,
+    "best_vs_second_holm_p": 1.0,
+    "best_mean_relative_gap_pct": 0.0006004371846186136
+  },
+  {
+    "task_size": 12,
+    "budget_seconds": 0.2,
+    "best_by_mean_rank": "random_search",
+    "best_mean_rank": 4.2972222222222225,
+    "second_by_mean_rank": "tabu_search",
+    "second_mean_rank": 4.2972222222222225,
+    "best_vs_second_holm_p": 1.0,
+    "best_mean_relative_gap_pct": 0.0
+  },
+  {
+    "task_size": 12,
+    "budget_seconds": 0.8,
+    "best_by_mean_rank": "random_search",
+    "best_mean_rank": 4.311111111111112,
+    "second_by_mean_rank": "tabu_search",
+    "second_mean_rank": 4.311111111111112,
+    "best_vs_second_holm_p": 1.0,
+    "best_mean_relative_gap_pct": 0.0
+  },
+  {
+    "task_size": 40,
+    "budget_seconds": 0.05,
+    "best_by_mean_rank": "tabu_search_diversified",
+    "best_mean_rank": 2.85,
+    "second_by_mean_rank": "tabu_search",
+    "second_mean_rank": 3.0444444444444447,
+    "best_vs_second_holm_p": 1.0,
+    "best_mean_relative_gap_pct": 0.9329491321371849
+  },
+  {
+    "task_size": 40,
+    "budget_seconds": 0.2,
+    "best_by_mean_rank": "tabu_search_diversified",
+    "best_mean_rank": 2.925,
+    "second_by_mean_rank": "tabu_search",
+    "second_mean_rank": 2.966666666666667,
+    "best_vs_second_holm_p": 1.0,
+    "best_mean_relative_gap_pct": 0.6938471628080346
+  },
+  {
+    "task_size": 40,
+    "budget_seconds": 0.8,
+    "best_by_mean_rank": "tabu_search_diversified",
+    "best_mean_rank": 2.922222222222222,
+    "second_by_mean_rank": "tabu_search",
+    "second_mean_rank": 3.1083333333333334,
+    "best_vs_second_holm_p": 1.0,
+    "best_mean_relative_gap_pct": 0.4931102798413457
+  },
+  {
+    "task_size": 100,
+    "budget_seconds": 0.05,
+    "best_by_mean_rank": "simulated_annealing",
+    "best_mean_rank": 2.6416666666666666,
+    "second_by_mean_rank": "genetic_algorithm",
+    "second_mean_rank": 3.5027777777777778,
+    "best_vs_second_holm_p": 0.07228817402136736,
+    "best_mean_relative_gap_pct": 0.8473002037897851
+  },
+  {
+    "task_size": 100,
+    "budget_seconds": 0.2,
+    "best_by_mean_rank": "genetic_algorithm",
+    "best_mean_rank": 3.091666666666667,
+    "second_by_mean_rank": "fm_partitioning",
+    "second_mean_rank": 3.5916666666666663,
+    "best_vs_second_holm_p": 1.0,
+    "best_mean_relative_gap_pct": 1.780245567866715
+  },
+  {
+    "task_size": 100,
+    "budget_seconds": 0.8,
+    "best_by_mean_rank": "tabu_search_diversified",
+    "best_mean_rank": 3.158333333333333,
+    "second_by_mean_rank": "genetic_algorithm",
+    "second_mean_rank": 3.275,
+    "best_vs_second_holm_p": 1.0,
+    "best_mean_relative_gap_pct": 1.8187775590582258
+  }
+]

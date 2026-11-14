@@ -1,14 +1,24 @@
-# Experimental results and archives
+# Experimental results
 
-This directory contains raw run records, source archives, and derived pilot analyses. The main evaluation-budget results are summarized in [`../reports/evaluation-budget-study-report.md`](../reports/evaluation-budget-study-report.md).
+This folder preserves run-level records and derived analyses. Raw archives are kept separately from summaries so that the exact run data remain available and the analysis outputs can be regenerated or independently checked.
 
-| Folder | Contents |
-|---|---|
-| [`raw_archives/`](raw_archives/README.md) | Five original ZIP archives: three evaluation-budget archives and two timing-pilot archives. |
-| [`initial_12task_pilot/`](initial_12task_pilot/README.md) | Raw records and metadata for the 90-instance early pilot (21,780 runs). |
-| `initial_12task_pilot_analysis/` | Derived tables, statistical output, and figures for that pilot. |
-| [`development_smoke_test/`](development_smoke_test/README.md) | A 52-record software integration check; not research evidence. |
-| `smoke_test_analysis/` | Derived checks for the smoke subset; not a confirmatory study. |
-| [`time_budget_pilots/`](time_budget_pilots/README.md) | Extracted process-CPU-time and elapsed wall-time pilot runs and analysis. |
+## Track A
 
-The raw archives are retained in the repository so the main comparison and timing pilots can be audited without relying on external downloads. Checksums and record counts are in [`../metadata/archive_manifest.csv`](../metadata/archive_manifest.csv).
+- [`track_a/early_pilot/`](track_a/early_pilot/): an earlier exploratory twelve-task study and its derived analysis.
+- [`track_a/evaluation_budget/`](track_a/evaluation_budget/README.md): raw evaluation-count archives for the nine-variant portfolio comparison and the consolidated held-out analysis.
+- [`track_a/wall_time/calibration/`](track_a/wall_time/calibration/README.md): process CPU-time and elapsed wall-time calibration pilots.
+- [`track_a/wall_time/confirmatory/`](track_a/wall_time/confirmatory/README.md): the final elapsed wall-time study, split into three task-size archives, plus its statistical analysis.
+
+The early pilot and the three evaluation-budget archive groups are distinct study datasets. They should not be combined as if they used a single algorithm portfolio and experimental protocol.
+
+## Track B
+
+[`track_b/evaluation_budget/`](track_b/evaluation_budget/README.md) contains the full 43,680-record scheduling benchmark archive and the compact analysis outputs.
+
+## Record formats
+
+JSONL files contain one record per algorithm run. Experiment metadata describe the frozen instances, algorithms, budgets, random seeds, repetition policy and environment. CSV files are derived summaries. A summary table is not a substitute for the raw records.
+
+## Validation records
+
+Software smoke tests and exact-reference smoke checks are separated under [`../validation/`](../validation/README.md). They are not counted as confirmatory research observations.
